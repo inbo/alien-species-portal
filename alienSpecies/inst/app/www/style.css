@@ -130,6 +130,7 @@ a, a:visited, a:hover, a:active, a:focus {
   border-radius: 0;
 }
 
+
 .shiny-download-link:hover {
   background-color: #264870;
   color: #fff; 
@@ -921,11 +922,45 @@ body {
 
 .species-section-card h2,
 .species-section-card h3,
-.species-section-card h4 {
+.species-section-card h4,
+.species-section-card h2 *,
+.species-section-card h3 *,
+.species-section-card h4 * {
   margin-top: 0;
-  margin-bottom: 8px;
-  color: #356196;
-  font-weight: 700;
+  margin-bottom: 10px;
+  color: #356196 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+/* Make actionLink titles inside section cards large, bold, blue, and free of black focus outlines */
+.species-section-card h2 a,
+.species-section-card h3 a,
+.species-section-card h4 a,
+.species-section-card h2 a *,
+.species-section-card h3 a *,
+.species-section-card h4 a * {
+  color: #356196 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #c1c443 !important;
+  text-underline-offset: 4px;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.species-section-card h2 a:hover,
+.species-section-card h3 a:hover,
+.species-section-card h4 a:hover,
+.species-section-card h2 a:focus,
+.species-section-card h3 a:focus,
+.species-section-card h4 a:focus {
+  color: #264870 !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* Blue pill toggle button for collapsible Description */
