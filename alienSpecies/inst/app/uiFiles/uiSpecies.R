@@ -171,32 +171,39 @@ tagList(
                       ),
                       
                       # Safe helper: tucks ALL description text under each blue heading into a clickable toggle box
-                      tags$script(HTML('
+                      tags$script(HTML("
   (function() {
     function getToggleLabel() {
-      var activeLang = document.querySelector("#translate_nl.active, #translate_fr.active, #translate_en.active");
-      var id = activeLang ? activeLang.id : "";
-      if (id === "translate_nl") return "Beschrijving";
-      if (id === "translate_fr") return "Description";
-      return "Description";
+      var activeLang = document.querySelector('#translate_nl.active, #translate_fr.active, #translate_en.active');
+      var id = activeLang ? activeLang.id : '';
+      if (id === 'translate_nl') return 'Meer informatie';
+      if (id === 'translate_fr') return 'Plus d\u0027informations';
+      return 'More information';
+    }
+
+    function updateAllLabels() {
+      var label = getToggleLabel();
+      document.querySelectorAll('.indicator-methodology-toggle span').forEach(function(span) {
+        if (span.textContent !== label) span.textContent = label;
+      });
     }
 
     function collapseTextOnly() {
-      var container = document.getElementById("species_main_col");
+      var container = document.getElementById('species_main_col');
       if (!container) return;
 
       // 1. Split multiple blue headings inside a single module into separate white cards
-      container.querySelectorAll(".species-section-card").forEach(function(card) {
-        var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
-          return !h.closest(".well, .modal, .panel");
+      container.querySelectorAll('.species-section-card').forEach(function(card) {
+        var headings = Array.from(card.querySelectorAll('h1, h2, h3, h4, h5')).filter(function(h) {
+          return !h.closest('.well, .modal, .panel');
         });
         if (headings.length > 1) {
           for (var i = 1; i < headings.length; i++) {
             var h = headings[i];
-            var newCard = document.createElement("div");
-            newCard.className = "species-section-card";
+            var newCard = document.createElement('div');
+            newCard.className = 'species-section-card';
             card.parentNode.insertBefore(newCard, card.nextSibling);
-            var moveTarget = h.parentElement && h.parentElement !== card && !h.parentElement.querySelector("h2, h3, h4")
+            var moveTarget = h.parentElement && h.parentElement !== card && !h.parentElement.querySelector('h1, h2, h3, h4, h5')
               ? h.parentElement : h;
             while (moveTarget) {
               var next = moveTarget.nextSibling;
@@ -207,74 +214,65 @@ tagList(
         }
       });
 
-      // 2. Tuck ALL description text (elements AND bare text nodes) into a "Description" toggle button
-      container.querySelectorAll(".species-section-card").forEach(function(card) {
-        var heading = card.querySelector("h2, h3, h4");
+      // 2. Tuck all description paragraphs/lists/outputs between the heading and the first filter/plot/map into 'More information'
+      container.querySelectorAll('.species-section-card').forEach(function(card) {
+        var heading = Array.from(card.querySelectorAll('h1, h2, h3, h4, h5')).find(function(h) {
+          return !h.closest('.well, .modal, .panel');
+        });
         if (!heading) return;
 
-        var firstWidget = card.querySelector(".well, .shiny-input-container, .shiny-plot-output, .plotly, .leaflet, .datatables, table");
-
-        // Wrap any bare text nodes (like in Invasion history) between heading and firstWidget into <p> tags
-        var walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, null, false);
-        var bareTexts = [];
-        var tNode;
-        while ((tNode = walker.nextNode())) {
-          if (!tNode.nodeValue || tNode.nodeValue.trim().length === 0) continue;
-          var parentEl = tNode.parentElement;
-          if (!parentEl || parentEl.closest("h1, h2, h3, h4, .well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly, script, style, button, select, option")) continue;
-          if (parentEl.matches("p, li, span, a, em, strong, b, i")) continue;
-          var afterHeading = Boolean(heading.compareDocumentPosition(tNode) & Node.DOCUMENT_POSITION_FOLLOWING);
-          var beforeWidget = !firstWidget || Boolean(tNode.compareDocumentPosition(firstWidget) & Node.DOCUMENT_POSITION_FOLLOWING);
-          if (afterHeading && beforeWidget) {
-            bareTexts.push(tNode);
-          }
-        }
-        bareTexts.forEach(function(tn) {
-          var p = document.createElement("p");
-          p.textContent = tn.nodeValue.trim();
-          tn.parentNode.replaceChild(p, tn);
+        var stopEl = Array.from(card.querySelectorAll(
+          '.well, .plotly, .leaflet, .shiny-plot-output, .shiny-image-output, .datatables, table'
+        )).find(function(el) {
+          return !el.closest('.indicator-methodology-details');
         });
 
-        // Now collect all text blocks (<p>, <ul>, <ol>, .help-block, leaf div/span) between heading and firstWidget
-        var candidates = Array.from(card.querySelectorAll("p, ul, ol, .help-block, div, span")).filter(function(el) {
-          if (el.closest(".well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly")) return false;
-          if (el.contains(heading) || (firstWidget && el.contains(firstWidget))) return false;
-          if (el.querySelector("input, select, button, .well, .plotly, .leaflet, table, img, svg, h2, h3, h4")) return false;
+        var candidates = Array.from(card.querySelectorAll('[id*=\"description\"], p, ul, ol, .help-block')).filter(function(el) {
+          if (el.closest('.well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly, h1, h2, h3, h4, h5, .shiny-download-link')) return false;
+          if (el.contains(heading) || heading.contains(el)) return false;
+          if (stopEl && (el.contains(stopEl) || stopEl.contains(el))) return false;
+          if (el.querySelector('input, select, button, .well, .plotly, .leaflet, .shiny-plot-output, .shiny-image-output, .shiny-download-link, table, h1, h2, h3, h4, h5')) return false;
           if (!el.textContent || el.textContent.trim().length === 0) return false;
+
           var afterHeading = Boolean(heading.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
-          var beforeWidget = !firstWidget || Boolean(el.compareDocumentPosition(firstWidget) & Node.DOCUMENT_POSITION_FOLLOWING);
-          return afterHeading && beforeWidget;
+          var beforeStop = !stopEl || Boolean(el.compareDocumentPosition(stopEl) & Node.DOCUMENT_POSITION_FOLLOWING);
+          return afterHeading && beforeStop;
         });
 
         var textNodes = candidates.filter(function(el) {
           return !candidates.some(function(other) { return other !== el && other.contains(el); });
         });
 
-        if (textNodes.length === 0) return;
+        if (textNodes.length === 0) {
+          updateAllLabels();
+          return;
+        }
 
-        var details = card.querySelector(".indicator-methodology-details");
+        var details = card.querySelector('.indicator-methodology-details');
         var body;
         if (!details) {
-          details = document.createElement("details");
-          details.className = "indicator-methodology-details";
+          details = document.createElement('details');
+          details.className = 'indicator-methodology-details';
 
-          var summary = document.createElement("summary");
-          summary.className = "indicator-methodology-toggle";
-          summary.innerHTML = "<i class=\\"fa fa-info-circle\\"></i> <span>" + getToggleLabel() + "</span>";
+          var summary = document.createElement('summary');
+          summary.className = 'indicator-methodology-toggle';
+          summary.innerHTML = '<i class=\"fa fa-info-circle\"></i> <span>' + getToggleLabel() + '</span>';
           details.appendChild(summary);
 
-          body = document.createElement("div");
-          body.className = "indicator-methodology-body";
+          body = document.createElement('div');
+          body.className = 'indicator-methodology-body';
           details.appendChild(body);
 
           textNodes[0].parentNode.insertBefore(details, textNodes[0]);
         } else {
-          body = details.querySelector(".indicator-methodology-body");
+          body = details.querySelector('.indicator-methodology-body');
         }
 
         textNodes.forEach(function(n) {
           body.appendChild(n);
         });
+
+        updateAllLabels();
       });
     }
 
@@ -282,17 +280,22 @@ tagList(
       clearTimeout(window._speciesCollapseTimer);
       window._speciesCollapseTimer = setTimeout(collapseTextOnly, 120);
     });
-    var mainCol = document.getElementById("species_main_col");
+    var mainCol = document.getElementById('species_main_col');
     if (mainCol) {
-      observer.observe(mainCol, { childList: true, subtree: true });
+      observer.observe(mainCol, { childList: true, subtree: true, characterData: true });
     }
 
-    $(document).on("shiny:value shown.bs.tab", function() {
+    $(document).on('click', '#translate_en, #translate_fr, #translate_nl', function() {
+      setTimeout(updateAllLabels, 100);
+      setTimeout(collapseTextOnly, 300);
+    });
+
+    $(document).on('shiny:value shown.bs.tab', function() {
       setTimeout(collapseTextOnly, 100);
     });
     setTimeout(collapseTextOnly, 350);
   })();
-'))
+"))
                     )
            ),
            
