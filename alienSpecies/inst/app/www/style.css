@@ -683,17 +683,15 @@ body {
   margin-bottom: 60px;
 }
 
-/* Sticky Left Sidebar Card (aligned with the top edge of the first right card) */
+/* Sticky Left Sidebar Card (stays aligned with the top of the right white card, no scrollbar) */
 .species-sidebar-wrapper {
   flex: 0 0 330px;
   width: 330px;
   min-width: 280px;
-  margin-top: 42px;
+  margin-top: 41px;
   position: -webkit-sticky;
   position: sticky;
   top: 70px;
-  max-height: calc(100vh - 90px);
-  overflow-y: auto;
   z-index: 5;
 }
 
@@ -846,50 +844,50 @@ body {
 }
 
 /* ==========================================================================
-   All Species Sub-Tabs: Classic Folder Tabs on Top of Separate White Cards
-   (Zero overrides on .well or Shiny filters)
+   All Species Sub-Tabs: Option A (Sub-tabs above rounded white cards)
    ========================================================================== */
 
-/* Classic folder-style sub-tab bar sitting flush on the first white card */
+/* Sub-tab bar */
 #species_main_col > .tabbable > .nav-tabs {
   border-bottom: none;
-  margin-bottom: -1px; /* Overlaps the top border of the first card seamlessly */
+  margin-bottom: 2px;
+  padding-left: 12px;
   position: relative;
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 4px;
 }
 
 #species_main_col > .tabbable > .nav-tabs > li > a {
-  border: 1px solid transparent;
-  border-bottom: none;
+  border: none;
+  border-bottom: 3px solid transparent;
   border-radius: 8px 8px 0 0;
-  padding: 9px 18px;
-  font-weight: 400;
+  padding: 8px 16px;
+  font-weight: 500;
   font-size: 15px;
   color: #595959;
   background-color: transparent;
   margin-right: 0;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 #species_main_col > .tabbable > .nav-tabs > li > a:hover {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.7);
   color: #356196;
-  border-color: transparent;
+  border-bottom-color: #cbd5e1;
 }
 
-/* Active tab: crisp white background matching the card directly beneath it */
+/* Active tab: crisp white pill/tab with INBO blue bottom underline */
 #species_main_col > .tabbable > .nav-tabs > li.active > a,
 #species_main_col > .tabbable > .nav-tabs > li.active > a:hover,
 #species_main_col > .tabbable > .nav-tabs > li.active > a:focus {
   background-color: #ffffff;
   color: #356196;
-  font-weight: 600;
-  border: 1px solid #e2e6ec;
-  border-bottom-color: #ffffff;
-  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.02);
+  font-weight: 700;
+  border: none;
+  border-bottom: 3px solid #356196;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 /* Disabled tabs remain subtle */
@@ -910,20 +908,15 @@ body {
   z-index: 1;
 }
 
-/* Individual white card for EVERY blue-titled section across ALL sub-tabs */
+/* Individual white card for EVERY blue-titled section across ALL sub-tabs (all 4 corners 12px rounded) */
 .species-section-card {
   background: #ffffff;
-  border-radius: 12px;
+  border-radius: 12px !important;
   padding: 22px 26px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   border: 1px solid #e2e6ec;
   margin-bottom: 22px;
   box-sizing: border-box;
-}
-
-/* Flatten top-left corner of the very first card so the active folder tab connects cleanly */
-#species_main_col > .tabbable > .tab-content > .tab-pane > .species-section-card:first-child {
-  border-top-left-radius: 0;
 }
 
 .species-section-card h2,
@@ -935,7 +928,7 @@ body {
   font-weight: 700;
 }
 
-/* Blue pill toggle button for collapsible methodology & footnotes */
+/* Blue pill toggle button for collapsible Description */
 .indicator-methodology-details {
   margin: 10px 0 16px 0;
 }
@@ -956,16 +949,19 @@ body {
   transition: background-color 0.2s ease;
 }
 
+.indicator-methodology-toggle *,
+.indicator-methodology-toggle span,
+.indicator-methodology-toggle i {
+  color: #ffffff !important;
+  font-size: 13.5px;
+}
+
 .indicator-methodology-toggle::-webkit-details-marker {
   display: none;
 }
 
 .indicator-methodology-toggle:hover {
   background-color: #264870;
-}
-
-.indicator-methodology-toggle i {
-  color: #ffffff !important;
 }
 
 .indicator-methodology-body {
@@ -998,7 +994,6 @@ body {
     position: static;
     width: 100%;
     max-width: 100%;
-    max-height: none;
     margin-top: 0;
   }
   .species-main-content {
