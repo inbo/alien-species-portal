@@ -947,7 +947,7 @@ body {
 }
 
 /* Make actionLink titles inside section cards large, bold, blue, and free of black focus outlines */
-.species-section-card h2 a,
+species-section-card h2 a,
 .species-section-card h3 a,
 .species-section-card h4 a,
 .species-section-card h2 a *,
@@ -957,11 +957,24 @@ body {
   font-size: 22px !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
+  text-decoration: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Show the green-yellow underline ONLY when the card is collapsed (or on hover) */
+.species-section-card:has([id$="Body"][style*="display: none"]) h2 a,
+.species-section-card:has([id$="Body"][style*="display: none"]) h3 a,
+.species-section-card:has([id$="Body"][style*="display: none"]) h4 a,
+.species-section-card:has([id$="Body"][style*="display: none"]) h2 a *,
+.species-section-card:has([id$="Body"][style*="display: none"]) h3 a *,
+.species-section-card:has([id$="Body"][style*="display: none"]) h4 a *,
+.species-section-card h2 a:hover,
+.species-section-card h3 a:hover,
+.species-section-card h4 a:hover {
   text-decoration: underline !important;
   text-decoration-color: #c1c443 !important;
   text-underline-offset: 4px;
-  outline: none !important;
-  box-shadow: none !important;
 }
 
 .species-section-card h2 a:hover,
@@ -974,7 +987,6 @@ body {
   outline: none !important;
   box-shadow: none !important;
 }
-
 /* Blue pill toggle button for collapsible Description */
 .indicator-methodology-details {
   margin: 10px 0 16px 0;
