@@ -347,9 +347,11 @@ p, li, label {
 .front-hero-wrapper {
 position: relative;
   width: 100%;
-  height: calc(100vh - 50px);
-  min-height: 540px;
+  height: min(calc(100vh - 115px), 52vw);
+  min-height: 400px;
+  max-height: 820px;
   overflow: hidden;
+  background: #1b2820 url("carousel_1.jpg") center center / cover no-repeat;
 }
 
 
@@ -1045,7 +1047,14 @@ species-section-card h2 a,
   margin-bottom: 0;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1440px) {
+  .front-hero-wrapper {
+    height: calc(100vh - 120px);
+    max-height: 620px;
+  }
+}
+
+@media (max-width: 991px) { 
   .species-workspace-flex {
     flex-direction: column;
   }

@@ -3,6 +3,16 @@ tagList(
            
            # Full-width background slideshow
            slickR::slickROutput("hero_carousel", width = "100%", height = "100%"),
+           tags$script(HTML("$(document).on('shown.bs.tab', 'a[data-value=\"start\"], a[href*=\"start\"]', function() {
+           var $sliders = $('.front-hero-wrapper .slick-slider');
+           if ($sliders.length && $.fn.slick) {
+           $sliders.slick('setPosition');
+           $sliders.slick('slickPlay');
+           }
+           // Fallback resize trigger in case slickR wraps the slider asynchronously
+           window.dispatchEvent(new Event('resize'));
+           });
+                            ")),
            
            # Dark gradient overlay for contrast
            tags$div(class = "front-hero-overlay"),
@@ -26,5 +36,5 @@ tagList(
                      tags$img(src = "www/logoTrias.png", style = "height:50px;")),
               tags$a(href = "https://b-cubed.eu/", target = "_blank",
                      tags$img(src = "www/bcubed.png", style = "height:50px;"))
-              )
+  )
 )
