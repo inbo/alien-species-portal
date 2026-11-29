@@ -40,7 +40,7 @@ shinyUI(
                 href = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css",
                 integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u",
                 crossorigin="anonymous"),
-      tags$link(rel = "stylesheet", href = "style.css"),
+      tags$link(rel = "stylesheet", href = paste0("style.css?v=", as.integer(Sys.time()))),
       tags$link(rel = "stylesheet", href = "navbar.css"),
       tags$link(rel = "stylesheet", href = "buttonPopup.css"),
       includeScript("www/activateTableLink.js"),
