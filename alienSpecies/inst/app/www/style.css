@@ -114,12 +114,24 @@ a, a:visited, a:hover, a:active, a:focus {
   background-color: #456394 !important;
 }
 
+a.shiny-download-link,
+a.shiny-download-link:visited,
+a.shiny-download-link:hover,
+a.shiny-download-link:active,
+a.shiny-download-link:focus,
+.shiny-download-link,
+.shiny-download-link *,
+.shiny-download-link span,
+.shiny-download-link i {
+  color: #ffffff !important;
+}
+
 .shiny-download-link {
   display: inline-block;
   background-color: #356196;
   text-transform: uppercase;
-  color: #fff;
-  font-family: 'flanders_art_sansmedium',sans-serif;
+  color: #ffffff !important;
+  font-family: 'flanders_art_sansmedium', sans-serif;
   font-size: 14px;
   line-height: 20px;
   text-decoration: none;
