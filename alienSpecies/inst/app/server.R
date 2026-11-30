@@ -39,12 +39,10 @@ function(input, output, session) {
   
   #More information button
   output$more_info_label <- renderText({
-    results$language
-    lbl <- translate("moreInformation")$title
-    if (is.null(lbl) || !nzchar(lbl)) "More information" else lbl
+    results$translations
+    translate("moreInformation")$title
   })
   outputOptions(output, "more_info_label", suspendWhenHidden = FALSE)
-  
   
   results <- reactiveValues(
     # Default language is dutch
