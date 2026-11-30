@@ -6,6 +6,7 @@ export(checkS3)
 export(combineActiveData)
 export(combineNestenData)
 export(combineVespaData)
+export(combinedRegionLabel)
 export(comboTreeInput)
 export(countNestenServer)
 export(countNestenUI)
@@ -121,113 +122,151 @@ import(leaflet)
 import(plotly)
 import(shiny)
 import(trias)
-importFrom(DT,DTOutput)
-importFrom(DT,datatable)
-importFrom(DT,formatRound)
-importFrom(DT,renderDT)
-importFrom(INBOtheme,inbo_lichtgrijs)
-importFrom(INBOtheme,inbo_palette)
-importFrom(INBOtheme,inbo_steun_blauw)
-importFrom(INBOtheme,theme_inbo)
-importFrom(arrow,open_dataset)
-importFrom(arrow,read_parquet)
-importFrom(arrow,write_parquet)
-importFrom(aws.ec2metadata,is_ec2)
-importFrom(aws.ec2metadata,metadata)
-importFrom(aws.s3,get_bucket_df)
-importFrom(aws.s3,get_object)
-importFrom(aws.s3,put_object)
-importFrom(aws.s3,s3load)
-importFrom(aws.s3,s3read_using)
-importFrom(aws.s3,s3save)
-importFrom(aws.s3,save_object)
+importFrom(DT,
+  DTOutput,
+  datatable,
+  formatRound,
+  renderDT
+)
+importFrom(INBOtheme,
+  inbo_lichtgrijs,
+  inbo_palette,
+  inbo_steun_blauw,
+  theme_inbo
+)
+importFrom(arrow,
+  open_dataset,
+  read_parquet,
+  write_parquet
+)
+importFrom(aws.ec2metadata,
+  is_ec2,
+  metadata
+)
+importFrom(aws.s3,
+  get_bucket_df,
+  get_object,
+  put_object,
+  s3load,
+  s3read_using,
+  s3save,
+  save_object
+)
 importFrom(aws.signature,read_credentials)
 importFrom(config,get)
-importFrom(data.table,":=")
-importFrom(data.table,as.data.table)
-importFrom(data.table,copy)
-importFrom(data.table,data.table)
-importFrom(data.table,dcast)
-importFrom(data.table,fread)
-importFrom(data.table,melt)
-importFrom(data.table,rbindlist)
-importFrom(data.table,setDT)
-importFrom(data.table,setkey)
-importFrom(data.table,setkeyv)
-importFrom(data.table,setnames)
-importFrom(data.table,uniqueN)
-importFrom(data.table,year)
-importFrom(dplyr,all_of)
-importFrom(dplyr,case_when)
-importFrom(dplyr,collect)
-importFrom(dplyr,filter)
-importFrom(dplyr,group_by)
-importFrom(dplyr,mutate)
-importFrom(dplyr,n)
-importFrom(dplyr,rename)
-importFrom(dplyr,select)
-importFrom(dplyr,summarise)
-importFrom(dplyr,ungroup)
+importFrom(data.table,
+  ":=",
+  as.data.table,
+  copy,
+  data.table,
+  dcast,
+  fread,
+  melt,
+  rbindlist,
+  setDT,
+  setkey,
+  setkeyv,
+  setnames,
+  uniqueN,
+  year
+)
+importFrom(dplyr,
+  all_of,
+  case_when,
+  collect,
+  filter,
+  group_by,
+  mutate,
+  n,
+  rename,
+  select,
+  summarise,
+  ungroup
+)
 importFrom(ggplot2,ggsave)
 importFrom(ggspatial,annotation_map_tile)
-importFrom(graphics,barplot)
-importFrom(graphics,text)
-importFrom(htmltools,div)
-importFrom(htmltools,includeHTML)
+importFrom(graphics,
+  barplot,
+  text
+)
+importFrom(htmltools,
+  div,
+  includeHTML
+)
 importFrom(htmlwidgets,saveWidget)
-importFrom(httr,GET)
-importFrom(httr,content)
-importFrom(httr,http_status)
+importFrom(httr,
+  GET,
+  content,
+  http_status
+)
 importFrom(jsonlite,toJSON)
-importFrom(leaflet,`%>%`)
-importFrom(leaflet,addCircleMarkers)
-importFrom(leaflet,addLegend)
-importFrom(leaflet,addMarkers)
-importFrom(leaflet,addProviderTiles)
-importFrom(leaflet,addRasterImage)
-importFrom(leaflet,addScaleBar)
-importFrom(leaflet,colorNumeric)
-importFrom(leaflet,leaflet)
-importFrom(leaflet,leafletOutput)
-importFrom(leaflet,markerClusterOptions)
+importFrom(leaflet,
+  "%>%",
+  addCircleMarkers,
+  addLegend,
+  addMarkers,
+  addProviderTiles,
+  addRasterImage,
+  addScaleBar,
+  colorNumeric,
+  leaflet,
+  leafletOutput,
+  markerClusterOptions
+)
 importFrom(leaflet.extras,addHeatmap)
 importFrom(methods,is)
-importFrom(plotly,ggplotly)
-importFrom(plotly,layout)
-importFrom(plotly,plotlyOutput)
-importFrom(reshape2,dcast)
-importFrom(reshape2,melt)
-importFrom(rgbif,name_usage)
-importFrom(rgbif,occ_download)
-importFrom(rgbif,occ_download_get)
-importFrom(rgbif,occ_download_import)
-importFrom(rgbif,occ_download_wait)
-importFrom(rgbif,pred)
-importFrom(sf,st_as_sf)
-importFrom(sf,st_drop_geometry)
-importFrom(sf,st_read)
-importFrom(sf,st_transform)
-importFrom(sf,st_union)
-importFrom(shiny,runApp)
-importFrom(shiny,singleton)
+importFrom(plotly,
+  ggplotly,
+  layout,
+  plotlyOutput
+)
+importFrom(reshape2,
+  dcast,
+  melt
+)
+importFrom(rgbif,
+  name_usage,
+  occ_download,
+  occ_download_get,
+  occ_download_import,
+  occ_download_wait,
+  pred
+)
+importFrom(sf,
+  st_as_sf,
+  st_drop_geometry,
+  st_read,
+  st_transform,
+  st_union
+)
+importFrom(shiny,
+  runApp,
+  singleton
+)
 importFrom(shinycssloaders,withSpinner)
-importFrom(stats,aggregate)
-importFrom(stats,as.formula)
-importFrom(stats,complete.cases)
-importFrom(stats,na.omit)
-importFrom(stats,quantile)
-importFrom(terra,rast)
-importFrom(terra,values)
+importFrom(stats,
+  aggregate,
+  as.formula,
+  complete.cases,
+  na.omit,
+  quantile
+)
+importFrom(terra,
+  rast,
+  values
+)
 importFrom(testthat,test_file)
 importFrom(tidyr,pivot_wider)
-importFrom(utils,capture.output)
-importFrom(utils,download.file)
-importFrom(utils,packageVersion)
-importFrom(utils,read.csv)
-importFrom(utils,read.table)
-importFrom(utils,sessionInfo)
-importFrom(utils,tail)
-importFrom(utils,write.csv)
-importFrom(utils,write.table)
+importFrom(utils,
+  capture.output,
+  download.file,
+  packageVersion,
+  read.csv,
+  read.table,
+  sessionInfo,
+  tail,
+  write.csv,
+  write.table
+)
 importFrom(webshot2,webshot)
 importFrom(xtable,xtable)

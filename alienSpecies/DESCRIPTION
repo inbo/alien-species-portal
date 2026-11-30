@@ -37,17 +37,17 @@ Imports:
 	  shinycssloaders,
 	  shinyscreenshot,
 	  sf,
+	  slickR,
     terra,
 	  testthat (>= 3.0.0),
     tidyr,
 	  trias (>= 3.2.2),
 	  webshot2,
     xml2,
-	  xtable
-Suggests:
+	  xtable,
     shinyjs
-RoxygenNote: 7.3.3
 Remotes: 
     inbo/INBOtheme@v0.5.9,
     trias-project/trias@v3.2.2
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

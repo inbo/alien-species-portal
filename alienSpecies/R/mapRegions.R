@@ -825,7 +825,18 @@ mapRegionsServer <- function(id, species, gewest, df, occurrenceData, shapeData,
           
         })
       
-      output$titleMapRegions <- renderUI(h3(HTML(title())))
+      output$titleMapRegions <- renderUI({
+        h3(
+          actionLink(
+            inputId = ns("toggleMapRegions"),
+            label = HTML(title())
+          )
+        )
+      })
+      
+      observeEvent(input$toggleMapRegions, {
+        shinyjs::toggle(id = "mapRegionsBody", anim = TRUE)
+      })
       
       output$descriptionMapRegions <- renderUI(HTML(tmpTranslation()$description))
       
@@ -1493,71 +1504,69 @@ mapRegionsUI <- function(id, plotDetails = NULL, showUnit = TRUE, facet = FALSE)
   ns <- NS(id)
   
   # Occurrence Map
-  
   tags$div(class = "container",
-    
-    uiOutput(ns("titleMapRegions")),
-    
-    uiOutput(ns("descriptionMapRegions")),
-    
-    wellPanel(
-      fixedRow(
-        column(6, uiOutput(ns("regionLevel"))),
-        if (!facet)
-          column(6, uiOutput(ns("region"))),
-        column(6, uiOutput(ns("year"))),
-        if (!facet)
-          column(6, uiOutput(ns("period")))
-      ),
-      uiOutput(ns("filters")),
-      fixedRow(
-        column(6, uiOutput(ns("legend"))),
-        if (showUnit)
-          column(6, uiOutput(ns("unit"))),
-      ),
-      if ("region" %in% plotDetails)
-        checkboxInput(inputId = ns("combine"), 
-          label = "Combine all selected regions"),
-      checkboxInput(inputId = ns("globe"), label = "Show globe"),
-      
-      actionLink(ns("showClasses"), label = "Edit classes", 
-        icon = icon("angle-double-down", class = "green-icon")),
-      
-      conditionalPanel("input.showClasses % 2 == 1", ns = ns,
-        createBinsUI(id = ns("mapRegions")),
-        actionButton(inputId = ns("binConfirm"), label = "binConfirm")
-      )
-    
-    ),
-    
-    if (!facet)
-        withSpinner(leafletOutput(ns("regionsPlot"), height = "600px")) else
-        withSpinner(plotOutput(ns("regionsPlotFacet"))),
-    
-    
-    tags$br(),
-    
-    tags$div(uiOutput(ns("downloadMapButton")), style = "display:inline-block;"),
-    downloadButton(ns("downloadData"), label = "Download data", class = "downloadButton"),
-    
-    fixedRow(
-      if ("flanders" %in% plotDetails) 
-        column(6,
-          plotModuleUI(id = ns("timePlotFlanders"), height = "400px"),
-          optionsModuleUI(id = ns("timePlotFlanders"), exportData = TRUE,
-            doWellPanel = FALSE)
-        ),
-      if ("region" %in% plotDetails)
-        column(6,
-          plotModuleUI(id = ns("timePlot"), height = "400px"),
-          optionsModuleUI(id = ns("timePlot"), exportData = TRUE,
-            doWellPanel = FALSE)
-        )
-    ),
-    
-    
-    tags$hr()
-  
+           
+           uiOutput(ns("titleMapRegions")),
+           
+           tags$div(
+             id = ns("mapRegionsBody"),
+             
+             uiOutput(ns("descriptionMapRegions")),
+             
+             wellPanel(
+               fixedRow(
+                 column(6, uiOutput(ns("regionLevel"))),
+                 if (!facet)
+                   column(6, uiOutput(ns("region"))),
+                 column(6, uiOutput(ns("year"))),
+                 if (!facet)
+                   column(6, uiOutput(ns("period")))
+               ),
+               uiOutput(ns("filters")),
+               fixedRow(
+                 column(6, uiOutput(ns("legend"))),
+                 if (showUnit)
+                   column(6, uiOutput(ns("unit")))
+               ),
+               if ("region" %in% plotDetails)
+                 checkboxInput(inputId = ns("combine"), 
+                               label = "Combine all selected regions"),
+               checkboxInput(inputId = ns("globe"), label = "Show globe"),
+               
+               actionLink(ns("showClasses"), label = "Edit classes", 
+                          icon = icon("angle-double-down", class = "green-icon")),
+               
+               conditionalPanel("input.showClasses % 2 == 1", ns = ns,
+                                createBinsUI(id = ns("mapRegions")),
+                                actionButton(inputId = ns("binConfirm"), label = "binConfirm")
+               )
+             ),
+             
+             if (!facet)
+               withSpinner(leafletOutput(ns("regionsPlot"), height = "600px")) else
+                 withSpinner(plotOutput(ns("regionsPlotFacet"))),
+             
+             tags$br(),
+             
+             tags$div(uiOutput(ns("downloadMapButton")), style = "display:inline-block;"),
+             downloadButton(ns("downloadData"), label = "Download data", class = "downloadButton"),
+             
+             fixedRow(
+               if ("flanders" %in% plotDetails) 
+                 column(6,
+                        plotModuleUI(id = ns("timePlotFlanders"), height = "400px"),
+                        optionsModuleUI(id = ns("timePlotFlanders"), exportData = TRUE,
+                                        doWellPanel = FALSE)
+                 ),
+               if ("region" %in% plotDetails)
+                 column(6,
+                        plotModuleUI(id = ns("timePlot"), height = "400px"),
+                        optionsModuleUI(id = ns("timePlot"), exportData = TRUE,
+                                        doWellPanel = FALSE)
+                 )
+             ),
+             
+             tags$hr()
+           )
   )
-  
 }

@@ -114,12 +114,24 @@ a, a:visited, a:hover, a:active, a:focus {
   background-color: #456394 !important;
 }
 
+a.shiny-download-link,
+a.shiny-download-link:visited,
+a.shiny-download-link:hover,
+a.shiny-download-link:active,
+a.shiny-download-link:focus,
+.shiny-download-link,
+.shiny-download-link *,
+.shiny-download-link span,
+.shiny-download-link i {
+  color: #ffffff !important;
+}
+
 .shiny-download-link {
   display: inline-block;
   background-color: #356196;
   text-transform: uppercase;
-  color: #fff;
-  font-family: 'flanders_art_sansmedium',sans-serif;
+  color: #ffffff !important;
+  font-family: 'flanders_art_sansmedium', sans-serif;
   font-size: 14px;
   line-height: 20px;
   text-decoration: none;
@@ -129,6 +141,7 @@ a, a:visited, a:hover, a:active, a:focus {
   cursor: pointer;
   border-radius: 0;
 }
+
 
 .shiny-download-link:hover {
   background-color: #264870;
@@ -177,7 +190,7 @@ p, li, label {
 .navbar-brand > div {
     margin-top: -13px; 
     margin-bottom: -13px; 
-    margin-left: -150px; 
+    margin-left: 0px; 
     margin-right: 50px;
 }
 
@@ -321,4 +334,737 @@ p, li, label {
 
 .db-link-content {
     flex: 1;
+}
+
+/*** Start page hero slideshow & bottom horizontal tiles ***/
+/* Break out of Bootstrap's fixed .container width on the start tab */
+.tab-pane[data-value="start"] {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+/* Full-viewport hero container below the fixed navbar + language bar */
+.front-hero-wrapper {
+position: relative;
+  width: 100%;
+  height: min(calc(100vh - 115px), 52vw);
+  min-height: 400px;
+  max-height: 820px;
+  overflow: hidden;
+  background: #1b2820 url("carousel_1.jpg") center center / cover no-repeat;
+}
+
+
+.front-hero-wrapper .slick-slider,
+.front-hero-wrapper .slick-list,
+.front-hero-wrapper .slick-track,
+.front-hero-wrapper .slick-slide,
+.front-hero-wrapper .slick-slide > div {
+  height: 100% !important;
+}
+
+.front-hero-wrapper .slick-slide img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 7.5s ease-out;
+}
+
+/* Subtle B-Cubed slow zoom on the active slide while fading */
+.front-hero-wrapper .slick-slide.slick-active img {
+  transform: scale(1.06);
+}
+
+.front-hero-wrapper .slick-dots {
+  bottom: 8px !important;
+  margin-top: 0 !important;
+  z-index: 4;
+}
+
+.front-hero-wrapper .slick-dots li button:before {
+  color: #ffffff !important;
+  opacity: 0.6;
+}
+
+.front-hero-wrapper .slick-dots li.slick-active button:before {
+  color: #ffffff !important;
+  opacity: 1;
+  
+}
+
+/* Dark gradient overlay so white welcome text stands out */
+.front-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.30) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    rgba(0, 0, 0, 0.70) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Foreground Flex column: centers welcome text and pins tiles to the bottom */
+.front-hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 20px 160px 20px; /* Onderkant blijft exact op 160px staan */
+  pointer-events: none;
+}
+
+.front-welcome-box {
+  margin-top: auto;
+  margin-bottom: auto;
+  max-width: 900px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.front-welcome-title {
+  color: #ffffff !important;
+  font-weight: bold;
+  font-size: 2.1em;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  margin: 0;
+}
+
+.front-welcome-subtitle {
+  color: #ffffff !important;
+  font-size: 1.15em;
+  line-height: 1.45;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* Bottom horizontal row for your 4 transparent outline tiles */
+.front-bottom-tiles {
+  width: 90%;
+  max-width: 1400px;
+  pointer-events: auto;
+}
+
+.front-bottom-tiles .shiny-options-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: nowrap;
+}
+
+/* Tegel in ruststand: transparant met dunne witte omlijning en twee woorden onder elkaar */
+.front-bottom-tiles .radio-tiles {
+  flex: 1 1 0;
+  width: auto !important;
+  max-width: 230px;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 8px;
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+  cursor: pointer;
+}
+
+/* Tekst in ruststand: iets hoger (min-height: 110px) en padding die twee regels afdwingt */
+.front-bottom-tiles .radio-tiles-title {
+  font-size: clamp(15px, 1.25vw, 18.5px) !important;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  height: auto !important;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  line-height: 1.35;
+  transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+}
+/* Hover, active & geselecteerde staat: tegel vergroot iets sterker (1.06) en wordt spierwit */
+.front-bottom-tiles .radio-tiles:hover,
+.front-bottom-tiles .radio-tiles:active,
+.front-bottom-tiles .radio-tiles:focus,
+.front-bottom-tiles .radio-inline input:checked ~ span div,
+.front-bottom-tiles .radio-inline input:checked + span .radio-tiles {
+  transform: translateY(-5px) scale(1.06);
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  outline: none !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+}
+
+/* Hover, active & geselecteerde tekst: INBO-roze en een grotere zoom (1.10) */
+.front-bottom-tiles .radio-tiles:hover .radio-tiles-title,
+.front-bottom-tiles .radio-tiles:hover > span > .radio-tiles-title,
+.front-bottom-tiles .radio-tiles:active .radio-tiles-title,
+.front-bottom-tiles .radio-tiles:focus .radio-tiles-title,
+.front-bottom-tiles .radio-tiles:active > span > .radio-tiles-title,
+.front-bottom-tiles .radio-inline input:checked ~ span .radio-tiles-title,
+.front-bottom-tiles .radio-inline input:checked + span .radio-tiles-title {
+  color: #c04384 !important;
+  background-color: transparent !important;
+  transform: scale(1.10);
+  text-shadow: none !important;
+}
+
+/* Verberg de oude foto-container voor de zekerheid */
+.front-bottom-tiles .radio-tiles-image {
+  display: none !important;
+}
+
+/* 1. Zorg dat de content direct onder de vaste navbar van 50px begint */
+body {
+  padding-top: 50px;
+  background-color: #f6f7f9;
+}
+
+/* 2. Versienummer verder naar rechts + Deel link & talen links ervan */
+.navbar > .container {
+  position: relative;
+  width: 96%;
+  max-width: 1600px;
+}
+
+.top-right-controls {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 50px;
+  margin-right: -15px; /* Duwt het versienummer wat verder naar rechts */
+  white-space: nowrap;
+}
+
+.top-right-controls #shareLink,
+.top-right-controls .lang-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #595959;
+}
+
+.top-right-controls .version-wrapper {
+  margin-left: 14px; /* Extra ademruimte tussen EN-FR-NL en v1.3.1 */
+}
+
+/* ==========================================================================
+   Species Information Layout (Curved Banner + Compact Stacked Filter + Sidebar)
+   ========================================================================== */
+
+/* Full-bleed Curved Natural Woodland Hero Banner */
+.species-hero-wrapper {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-bottom: 25px;
+}
+
+.species-hero-banner {
+  background: linear-gradient(rgba(20, 32, 24, 0.42), rgba(20, 32, 24, 0.55)),
+              url("banner_species.jpg") center center / cover no-repeat;
+  color: #ffffff;
+  padding: 50px 0 105px 0;
+  text-align: center;
+  clip-path: ellipse(105% 100% at 50% 0%);
+  -webkit-clip-path: ellipse(105% 100% at 50% 0%);
+}
+
+.species-hero-banner .container {
+  max-width: 960px;
+  padding: 0 24px;
+}
+
+.species-hero-banner h1,
+.species-hero-banner h2,
+.species-hero-banner .welcome-title {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  margin-top: 0;
+}
+
+.species-hero-banner p,
+.species-hero-banner a {
+  color: #f0f4f8 !important;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+.species-hero-banner a {
+  text-decoration: underline;
+}
+
+/* Floating White Filter Card overlapping the curved banner */
+.species-filter-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px 12px 24px;
+  max-width: 720px;
+  margin: -65px auto 0 auto;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.species-filter-card .checkbox {
+  margin-top: -6px;
+  margin-bottom: 12px;
+}
+
+/* Italic placeholder text inside the species selectize box */
+.species-filter-card .selectize-input input::placeholder {
+  font-style: italic;
+  color: #7a869a;
+}
+
+/* Show leaf icon + gentle visual cue inside the species search bar when empty */
+.species-filter-card .selectize-control.single .selectize-input:has(input:placeholder-shown) {
+  padding-left: 34px !important;
+  position: relative;
+  border-color: #356196 !important;
+  background-color: #f8fafd !important;
+  box-shadow: 0 0 0 3px rgba(53, 97, 150, 0.10);
+}
+
+.species-filter-card .selectize-control.single .selectize-input:has(input:placeholder-shown)::before {
+  content: "\f06c"; /* Font Awesome leaf icon */
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome";
+  font-weight: 900;
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7a869a;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* Soft, non-alarming hint style if all regions are removed */
+.species-filter-hint {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #fff8e6;
+  border: 1px solid #f5d98e;
+  color: #7c5800;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.species-filter-hint i {
+  color: #c98a00;
+}
+
+/* Full-width workspace aligned with the banner picture so data is the hero */
+.species-workspace {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(-50vw + 50%) !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  box-sizing: border-box;
+}
+
+.species-workspace-flex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+/* Sticky Left Sidebar Card (stays aligned with the top of the right white card, no scrollbar) */
+.species-sidebar-wrapper {
+  flex: 0 0 330px;
+  width: 330px;
+  min-width: 280px;
+  margin-top: 41px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 70px;
+  z-index: 5;
+}
+
+/* Right Content Area: full width on the light canvas (no cramped outer border on the right edge) */
+.species-main-content {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 1100px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.species-main-content .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Remove bottom divider line when no species is selected yet */
+.species-photo-header.species-photo-empty {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.species-photo-header.species-photo-empty .species-photo-placeholder {
+  height: 210px;
+  margin-bottom: 0;
+  color: #7a869a;
+  background: linear-gradient(135deg, #f4f6f9 0%, #eaeef4 100%);
+}
+
+/* Left Sidebar Species Profile Card */
+.species-profile-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e6ec;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Foto strak begrenzen binnen de kaart */
+.species-photo-header {
+  text-align: center;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #f0f2f5;
+  padding-bottom: 10px;
+  width: 100%;
+}
+
+.species-photo-frame {
+  width: 100%;
+  height: 210px;
+  max-height: 210px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #eef1f5;
+  margin-bottom: 6px;
+}
+
+.species-photo-frame img {
+  width: 100% !important;
+  height: 210px !important;
+  max-width: 100% !important;
+  object-fit: cover;
+  display: block;
+}
+
+.species-photo-credit {
+  font-size: 11px;
+  color: #7a869a;
+  text-align: right;
+}
+
+.species-photo-placeholder {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
+  color: #356196;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.species-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #356196;
+  margin: 8px 0 0 0;
+}
+
+/* Compact, readable GRIIS snapshot inside the 330px sidebar card */
+.species-griis-summary {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.species-griis-summary table thead,
+.species-griis-summary table tbody tr:first-child {
+  display: none !important;
+}
+
+.species-griis-summary .dataTables_scrollBody {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.species-griis-summary table.dataTable,
+.species-griis-summary table {
+  width: 100% !important;
+  font-size: 12.5px !important;
+  border-collapse: collapse;
+}
+
+.species-griis-summary table td {
+  padding: 6px 4px !important;
+  border-bottom: 1px solid #f0f2f5 !important;
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.species-griis-summary table td:first-child {
+  font-weight: 600;
+  color: #4a5568;
+  white-space: nowrap !important;
+  padding-right: 10px !important;
+  width: 1%;
+}
+
+.species-griis-summary table td:last-child {
+  color: #1a202c;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   All Species Sub-Tabs: Option A (Sub-tabs above rounded white cards)
+   ========================================================================== */
+
+/* Sub-tab bar */
+#species_main_col > .tabbable > .nav-tabs {
+  border-bottom: none;
+  margin-bottom: 2px;
+  padding-left: 12px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#species_main_col > .tabbable > .nav-tabs > li > a {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 16px;
+  font-weight: 500;
+  font-size: 15px;
+  color: #595959;
+  background-color: transparent;
+  margin-right: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#species_main_col > .tabbable > .nav-tabs > li > a:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+  color: #356196;
+  border-bottom-color: #cbd5e1;
+}
+
+/* Active tab: crisp white pill/tab with INBO blue bottom underline */
+#species_main_col > .tabbable > .nav-tabs > li.active > a,
+#species_main_col > .tabbable > .nav-tabs > li.active > a:hover,
+#species_main_col > .tabbable > .nav-tabs > li.active > a:focus {
+  background-color: #ffffff;
+  color: #356196;
+  font-weight: 700;
+  border: none;
+  border-bottom: 3px solid #356196;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+/* Disabled tabs remain subtle */
+#species_main_col > .tabbable > .nav-tabs > li.disabled > a,
+#species_main_col > .tabbable > .nav-tabs > li > a.disabled {
+  color: #b0b8c4 !important;
+  background-color: transparent !important;
+  cursor: not-allowed;
+}
+
+/* Keep outer tab-content transparent so each section card stands out cleanly */
+#species_main_col > .tabbable > .tab-content {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual white card for EVERY blue-titled section across ALL sub-tabs (all 4 corners 12px rounded) */
+.species-section-card {
+  background: #ffffff;
+  border-radius: 12px !important;
+  padding: 22px 26px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e6ec;
+  margin-bottom: 22px;
+  box-sizing: border-box;
+}
+
+.species-section-card h2,
+.species-section-card h3,
+.species-section-card h4,
+.species-section-card h2 *,
+.species-section-card h3 *,
+.species-section-card h4 * {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #356196 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+/* Make actionLink titles inside section cards large, bold, blue, and free of black focus outlines */
+species-section-card h2 a,
+.species-section-card h3 a,
+.species-section-card h4 a,
+.species-section-card h2 a *,
+.species-section-card h3 a *,
+.species-section-card h4 a * {
+  color: #356196 !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Show the green-yellow underline ONLY when the card is collapsed (or on hover) */
+.species-section-card:has([id$="Body"][style*="display: none"]) h2 a,
+.species-section-card:has([id$="Body"][style*="display: none"]) h3 a,
+.species-section-card:has([id$="Body"][style*="display: none"]) h4 a,
+.species-section-card:has([id$="Body"][style*="display: none"]) h2 a *,
+.species-section-card:has([id$="Body"][style*="display: none"]) h3 a *,
+.species-section-card:has([id$="Body"][style*="display: none"]) h4 a *,
+.species-section-card h2 a:hover,
+.species-section-card h3 a:hover,
+.species-section-card h4 a:hover {
+  text-decoration: underline !important;
+  text-decoration-color: #c1c443 !important;
+  text-underline-offset: 4px;
+}
+
+.species-section-card h2 a:hover,
+.species-section-card h3 a:hover,
+.species-section-card h4 a:hover,
+.species-section-card h2 a:focus,
+.species-section-card h3 a:focus,
+.species-section-card h4 a:focus {
+  color: #264870 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* Blue pill toggle button for collapsible Description */
+.indicator-methodology-details {
+  margin: 10px 0 16px 0;
+}
+
+.indicator-methodology-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #356196;
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.indicator-methodology-toggle *,
+.indicator-methodology-toggle span,
+.indicator-methodology-toggle i {
+  color: #ffffff !important;
+  font-size: 13.5px;
+}
+
+.indicator-methodology-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.indicator-methodology-toggle:hover {
+  background-color: #264870;
+}
+
+.indicator-methodology-body {
+  margin-top: 10px;
+  padding: 12px 16px;
+  background-color: #f8fafd;
+  border-left: 3px solid #356196;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.indicator-methodology-body p,
+.indicator-methodology-body li {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.indicator-methodology-body p:last-child,
+.indicator-methodology-body ol:last-child,
+.indicator-methodology-body ul:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1440px) {
+  .front-hero-wrapper {
+    height: calc(100vh - 120px);
+    max-height: 620px;
+  }
+}
+
+@media (max-width: 991px) { 
+  .species-workspace-flex {
+    flex-direction: column;
+  }
+  .species-sidebar-wrapper {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
+  }
+  .species-main-content {
+    width: 100%;
+  }
 }
