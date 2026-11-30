@@ -5,6 +5,7 @@
 
 tagList(
   
+  
   # 1. Curved Woodland Hero Banner + Floating Filter Card
   tags$div(class = "species-hero-wrapper",
            tags$div(class = "species-hero-banner",
@@ -173,7 +174,7 @@ tagList(
                       # Safe helper: tucks ALL description text under each blue heading into a clickable toggle box
                       tags$script(HTML('
   (function() {
-function getToggleLabel() {
+    function getToggleLabel() {
       var el = document.getElementById("more_info_label");
       var txt = el ? el.textContent.trim() : "";
       return txt || "More information";
@@ -278,7 +279,7 @@ function getToggleLabel() {
       observer.observe(mainCol, { childList: true, subtree: true });
     }
 
-$(document).on("shiny:value", function(event) {
+    $(document).on("shiny:value", function(event) {
       if (event.name === "more_info_label") {
         setTimeout(updateAllLabels, 0);
       }
@@ -288,11 +289,7 @@ $(document).on("shiny:value", function(event) {
     $(document).on("shown.bs.tab", function() {
       setTimeout(collapseTextOnly, 100);
     });
-    setTimeout(collapseTextOnly, 350);
 
-    $(document).on("shiny:value shown.bs.tab", function() {
-      setTimeout(collapseTextOnly, 100);
-    });
     setTimeout(collapseTextOnly, 350);
   })();
 '))
@@ -301,4 +298,5 @@ $(document).on("shiny:value", function(event) {
            
            footerSectionUI(id = "species", showReport = TRUE)
   )
+  
 )
