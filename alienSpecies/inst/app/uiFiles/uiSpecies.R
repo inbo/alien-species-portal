@@ -173,12 +173,10 @@ tagList(
                       # Safe helper: tucks ALL description text under each blue heading into a clickable toggle box
                       tags$script(HTML('
   (function() {
-    function getToggleLabel() {
-      var activeLang = document.querySelector("#translate_nl.active, #translate_fr.active, #translate_en.active");
-      var id = activeLang ? activeLang.id : "";
-      if (id === "translate_nl") return "Meer informatie";
-      if (id === "translate_fr") return "Plus d\x27informations";
-      return "More information";
+function getToggleLabel() {
+      var el = document.getElementById("more_info_label");
+      var txt = el ? el.textContent.trim() : "";
+      return txt || "More information";
     }
 
     function updateAllLabels() {
@@ -280,10 +278,17 @@ tagList(
       observer.observe(mainCol, { childList: true, subtree: true });
     }
 
-    $(document).on("click", "#translate_en, #translate_fr, #translate_nl", function() {
-      setTimeout(updateAllLabels, 100);
-      setTimeout(collapseTextOnly, 300);
+$(document).on("shiny:value", function(event) {
+      if (event.name === "more_info_label") {
+        setTimeout(updateAllLabels, 0);
+      }
+      setTimeout(collapseTextOnly, 100);
     });
+
+    $(document).on("shown.bs.tab", function() {
+      setTimeout(collapseTextOnly, 100);
+    });
+    setTimeout(collapseTextOnly, 350);
 
     $(document).on("shiny:value shown.bs.tab", function() {
       setTimeout(collapseTextOnly, 100);

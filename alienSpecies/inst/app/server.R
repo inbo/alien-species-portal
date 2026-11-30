@@ -37,6 +37,14 @@ function(input, output, session) {
         )
     })
   
+  #More information button
+  output$more_info_label <- renderText({
+    results$language
+    lbl <- translate("moreInformation")$title
+    if (is.null(lbl) || !nzchar(lbl)) "More information" else lbl
+  })
+  outputOptions(output, "more_info_label", suspendWhenHidden = FALSE)
+  
   
   results <- reactiveValues(
     # Default language is dutch
@@ -289,5 +297,6 @@ function(input, output, session) {
     dbServer(id = "dbPage")
     simpleHTMLPageServer(id = "about", language = reactive(results$language))
     simpleHTMLPageServer(id = "faq", language = reactive(results$language))
+    
   
 }

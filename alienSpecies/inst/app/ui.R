@@ -6,6 +6,7 @@ shinyUI(
     
     ## For debugging
     uiOutput("debug"),
+    tags$span(textOutput("more_info_label", inline = TRUE), style = "display: none;"),
     
     shinyjs::useShinyjs(),
     tags$head(
