@@ -156,7 +156,7 @@ tagList(
                                            tabsetPanel(id = "species_more",
                                                        tabPanel(titleModuleUI(id = "species_habitats"), value = "species_habitats"),
                                                        tabPanel(titleModuleUI(id = "species_links"), value = "species_links",
-                                                                tags$div(class = "species-section-card",
+                                                                tags$div(class = "species-section-card species-raw-html-card",
                                                                          htmlSectionUI("links")
                                                                 )
                                                        ),
@@ -192,8 +192,8 @@ tagList(
       var container = document.getElementById("species_main_col");
       if (!container) return;
 
-      // 1. Split multiple blue headings inside a single module into separate white cards
-      container.querySelectorAll(".species-section-card").forEach(function(card) {
+      // 1. Split multiple blue headings inside a single module into separate white cards except for the links page
+      container.querySelectorAll(".species-section-card:not(.species-raw-html-card)").forEach(function(card) {
         var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
           return !h.closest(".well, .modal, .panel");
         });
@@ -214,8 +214,8 @@ tagList(
         }
       });
 
-      // 2. Tuck ALL description text under each blue heading into a clickable toggle box
-      container.querySelectorAll(".species-section-card").forEach(function(card) {
+      // 2. Tuck ALL description text under each blue heading into a clickable toggle box except of the links page
+      container.querySelectorAll(".species-section-card:not(.species-raw-html-card)").forEach(function(card) {
         var heading = card.querySelector("h2, h3, h4");
         if (!heading) return;
 
