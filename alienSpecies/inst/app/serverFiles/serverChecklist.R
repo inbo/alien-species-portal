@@ -416,14 +416,22 @@ output$checklist_kpi_cards <- renderUI({
   )
   established_taxa <- format(n_est, big.mark = ",")
   
-  # Top pathway (excluding Unknown / NA)
   # Top pathway (excluding Unknown / NA) - sentence case with adaptive smaller font for multi-word values
   unk <- tolower(unknownValue())
   pw_vals <- as.character(subData$pathway_level1)
   pw_valid <- pw_vals[!is.na(pw_vals) & nzchar(pw_vals) & !tolower(pw_vals) %in% c("unknown", unk)]
-  top_pathway <- if (length(pw_valid) > 0) {
-    names(sort(table(pw_valid), decreasing = TRUE))[1]
+  
   top_pathway_full <- "—"
+  top_pathway <- "—"
+  
+  if (length(pw_valid) > 0) {
+    raw_pw <- names(sort(table(pw_valid), decreasing = TRUE))[1]
+    top_pathway <- paste0(toupper(substr(raw_pw, 1, 1)), tolower(substr(raw_pw, 2, nchar(raw_pw))))
+    top_pathway_full <- top_pathway
+  }
+  
+  pw_class <- if (grepl("\\s", top_pathway)) {
+    "checklist-kpi-value checklist-kpi-value-sm"
   } else {
     "checklist-kpi-value"
   }
@@ -601,11 +609,12 @@ observeEvent(input$exoten_tabs, {
 
 
 pathway1Selected <- reactive({
-  if (is.null(filter_pathwayLevel1())) {
+  raw_pw <- if (is.null(filter_pathwayLevel1())) {
     pwLevel1Choices
   } else {
     filter_pathwayLevel1()
   }
+  translate(raw_pw)$title
 })
 
 # Pathways tab
