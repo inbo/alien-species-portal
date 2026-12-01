@@ -417,13 +417,15 @@ output$checklist_kpi_cards <- renderUI({
   established_taxa <- format(n_est, big.mark = ",")
   
   # Top pathway (excluding Unknown / NA)
+  # Top pathway (excluding Unknown / NA) - sentence case with adaptive smaller font for multi-word values
   unk <- tolower(unknownValue())
   pw_vals <- as.character(subData$pathway_level1)
   pw_valid <- pw_vals[!is.na(pw_vals) & nzchar(pw_vals) & !tolower(pw_vals) %in% c("unknown", unk)]
   top_pathway <- if (length(pw_valid) > 0) {
     names(sort(table(pw_valid), decreasing = TRUE))[1]
+  top_pathway_full <- "—"
   } else {
-    "—"
+    "checklist-kpi-value"
   }
   
   # Top origin (native_continent_translate, excluding Unknown / NA)
@@ -433,6 +435,12 @@ output$checklist_kpi_cards <- renderUI({
     names(sort(table(orig_valid), decreasing = TRUE))[1]
   } else {
     "—"
+  }
+  
+  orig_class <- if (grepl("\\s", top_origin)) {
+    "checklist-kpi-value checklist-kpi-value-sm"
+  } else {
+    "checklist-kpi-value"
   }
   
   tags$div(class = "checklist-kpi-grid",
@@ -445,11 +453,11 @@ output$checklist_kpi_cards <- renderUI({
                     tags$div(class = "checklist-kpi-label", lbl_est)
            ),
            tags$div(class = "checklist-kpi-card",
-                    tags$div(class = "checklist-kpi-value", title = top_pathway, top_pathway),
+                    tags$div(class = pw_class, title = top_pathway_full, top_pathway),
                     tags$div(class = "checklist-kpi-label", lbl_pw)
            ),
            tags$div(class = "checklist-kpi-card",
-                    tags$div(class = "checklist-kpi-value", title = top_origin, top_origin),
+                    tags$div(class = orig_class, title = top_origin, top_origin),
                     tags$div(class = "checklist-kpi-label", lbl_orig)
            )
   )
