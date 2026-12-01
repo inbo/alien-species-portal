@@ -1,3 +1,7 @@
+/* ==========================================================================
+   1. Base Typography, Global Links & Utility Classes
+   ========================================================================== */
+
 @font-face {
   font-family: "FlandersArtSans";
   src: url("FlandersArtSans-Regular.ttf");
@@ -236,48 +240,161 @@ a.shiny-download-link:focus,
   display: block;
 }
 
-/* Other Dashboards Link Cards */
-.db-link-card {
-  box-sizing: border-box;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 5px 20px 5px 5px;
-  margin-bottom: 18px;
-  background: #f5f5f5;
+/* Other Dashboards Page (Curved Banner + Wide Horizontal Feature Cards) */
+.db-hero-wrapper .species-hero-banner {
+  background: linear-gradient(rgba(20, 32, 24, 0.45), rgba(20, 32, 24, 0.58)),
+              url("banner_dashboards.jpg") center center / cover no-repeat;
+  min-height: 220px;
+  padding-bottom: 70px;
 }
 
-.db-link-title {
-  margin: 0 0 15px 0;
+.db-hero-wrapper .species-hero-banner .container {
+  min-height: 70px;
 }
 
-.db-link-title a {
-  font-size: 25px;
-  text-decoration: none;
-  color: #3f5596;
+.db-workspace {
+  max-width: 1050px;
+  margin: 0 auto 60px auto;
+  padding: 0 20px;
 }
 
-.db-link-title a:hover {
-  text-decoration: underline;
-}
-
-.db-link-body {
+.db-link-wrapper {
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.db-link-card {
+  display: flex;
+  align-items: stretch;
+  gap: 26px;
+  background: #ffffff;
+  border: 1px solid #e2e6ec;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.db-link-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
 }
 
 .db-link-image {
-  flex: 0 0 140px;
+  flex: 0 0 280px;
+  width: 280px;
+  min-height: 185px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f4f6f9;
+  border: 1px solid #eef1f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-link-image a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 
 .db-link-image img {
-  width: 140px;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
+}
+
+/* Keep logo/chart thumbnails (like MICA & RadIUS) crisp without awkward cropping */
+.db-link-card:nth-child(2) .db-link-image img,
+.db-link-card:nth-child(3) .db-link-image img {
+  object-fit: contain;
+  padding: 12px;
+  background-color: #ffffff;
 }
 
 .db-link-content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.db-link-badge {
+  align-self: flex-start;
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #356196;
+  background-color: #eef3fa;
+  border: 1px solid #d4e1f2;
+  border-radius: 20px;
+  padding: 3px 11px;
+  margin-bottom: 8px;
+}
+
+.db-link-title {
+  margin: 0 0 8px 0;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+}
+
+.db-link-title a {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-decoration: none;
+  color: #356196 !important;
+}
+
+.db-link-title a:hover {
+  color: #264870 !important;
+  text-decoration: underline;
+}
+
+.db-link-desc {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #595959;
+  margin: 0 0 16px 0;
+}
+
+.db-link-actions {
+  margin-top: auto;
+}
+
+.db-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #356196;
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.db-cta-btn i {
+  color: #ffffff !important;
+  font-size: 12.5px;
+}
+
+.db-cta-btn:hover,
+.db-cta-btn:focus {
+  background-color: #264870;
+  color: #ffffff !important;
 }
 
 /* Legacy Radio Tiles */
@@ -1261,6 +1378,19 @@ a.shiny-download-link:focus,
 
   .checklist-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .db-link-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .db-link-image {
+    flex: none;
+    width: 100%;
+    height: 190px;
   }
 }
 
