@@ -5,7 +5,7 @@
 
 tagList(
   
-  # 1. Curved Woodland Hero Banner + Floating Filter Card
+  # 1. Curved Banner + Floating Filter Card
   tags$div(class = "species-hero-wrapper checklist-hero-wrapper",
            tags$div(class = "species-hero-banner",
                     tags$div(class = "container",
@@ -140,7 +140,8 @@ tagList(
              )
            ),
            
-           # Collapsible "More information" toggle helper (matches Species page)
+           # Safe helper: tucks description text under each blue heading into a toggle box,
+           # ensures cards on the active tab are expanded by default, and fits Plotly widgets
            tags$script(HTML('
              (function() {
                function getToggleLabel() {
@@ -158,10 +159,76 @@ tagList(
                  });
                }
 
+               function fitPlotlyWidgets() {
+                 window.dispatchEvent(new Event("resize"));
+                 if (window.Plotly) {
+                   document.querySelectorAll("#checklist_main_col .js-plotly-plot").forEach(function(plotEl) {
+                     try { window.Plotly.Plots.resize(plotEl); } catch (e) {}
+                   });
+                 }
+               }
+
+               function initDefaultExpandedCards() {
+                 var container = document.getElementById("checklist_main_col");
+                 if (!container) return;
+
+                 var openedAny = false;
+                 container.querySelectorAll(".tab-pane.active .species-section-card").forEach(function(card) {
+                   if (card.dataset.defaultExpandedInit === "true") return;
+
+                   var heading = card.querySelector("h1, h2, h3, h4");
+                   var toggleLink = heading ? heading.querySelector("a") : card.querySelector("a.action-button");
+                   if (!toggleLink) return;
+
+                   // Wait until Shiny actionLink binding is attached
+                   if (!toggleLink.classList.contains("shiny-bound-input")) return;
+
+                   // Check if the card currently has NO visible content below the heading
+                   var hasVisibleContent = Array.from(card.children).some(function(child) {
+                     if (child.contains(heading) || child === heading) return false;
+                     return child.offsetHeight > 10 && window.getComputedStyle(child).display !== "none";
+                   });
+
+                   if (!hasVisibleContent) {
+                     card.dataset.defaultExpandedInit = "true";
+                     toggleLink.click();
+                     openedAny = true;
+                   }
+                 });
+
+                 if (openedAny) {
+                   setTimeout(fitPlotlyWidgets, 250);
+                   setTimeout(collapseChecklistText, 250);
+                 }
+               }
+
                function collapseChecklistText() {
                  var container = document.getElementById("checklist_main_col");
                  if (!container) return;
 
+                 // 1. Split multiple blue headings inside a single module into separate white cards
+                 container.querySelectorAll(".species-section-card").forEach(function(card) {
+                   var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
+                     return !h.closest(".well, .modal, .panel");
+                   });
+                   if (headings.length > 1) {
+                     for (var i = 1; i < headings.length; i++) {
+                       var h = headings[i];
+                       var newCard = document.createElement("div");
+                       newCard.className = "species-section-card";
+                       card.parentNode.insertBefore(newCard, card.nextSibling);
+                       var moveTarget = h.parentElement && h.parentElement !== card && !h.parentElement.querySelector("h2, h3, h4")
+                         ? h.parentElement : h;
+                       while (moveTarget) {
+                         var next = moveTarget.nextSibling;
+                         newCard.appendChild(moveTarget);
+                         moveTarget = next;
+                       }
+                     }
+                   }
+                 });
+
+                 // 2. Tuck ALL description text under each blue heading into a clickable toggle box
                  container.querySelectorAll(".species-section-card").forEach(function(card) {
                    var heading = card.querySelector("h2, h3, h4");
                    if (!heading) return;
@@ -217,22 +284,41 @@ tagList(
 
                var observer = new MutationObserver(function() {
                  clearTimeout(window._checklistCollapseTimer);
-                 window._checklistCollapseTimer = setTimeout(collapseChecklistText, 120);
+                 window._checklistCollapseTimer = setTimeout(function() {
+                   initDefaultExpandedCards();
+                   collapseChecklistText();
+                 }, 120);
                });
                var mainCol = document.getElementById("checklist_main_col");
                if (mainCol) {
-                 observer.observe(mainCol, { childList: true, subtree: true });
+                 observer.observe(mainCol, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
                }
+
+               // Resize Plotly whenever a user expands a card manually
+               $(document).on("click", "#checklist_main_col h2 a, #checklist_main_col h3 a, #checklist_main_col h4 a", function() {
+                 setTimeout(fitPlotlyWidgets, 80);
+               });
 
                $(document).on("click", "#translate_en, #translate_fr, #translate_nl", function() {
                  setTimeout(updateAllLabels, 100);
                  setTimeout(collapseChecklistText, 300);
                });
 
-               $(document).on("shiny:value shown.bs.tab", function() {
-                 setTimeout(collapseChecklistText, 100);
+               $(document).on("shiny:connected shiny:value shown.bs.tab", function() {
+                 [150, 450, 900].forEach(function(delay) {
+                   setTimeout(function() {
+                     initDefaultExpandedCards();
+                     collapseChecklistText();
+                     fitPlotlyWidgets();
+                   }, delay);
+                 });
                });
-               setTimeout(collapseChecklistText, 350);
+
+               setTimeout(function() {
+                 initDefaultExpandedCards();
+                 collapseChecklistText();
+                 fitPlotlyWidgets();
+               }, 500);
              })();
            '))
   ),
