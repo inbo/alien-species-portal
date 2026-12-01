@@ -245,12 +245,18 @@ a.shiny-download-link:focus,
   background: linear-gradient(rgba(20, 32, 24, 0.45), rgba(20, 32, 24, 0.58)),
               url("banner_dashboards.jpg") center center / cover no-repeat;
   min-height: 220px;
-  padding-bottom: 70px;
+  padding: 55px 0 65px 0;
+  justify-content: center;
 }
 
 .db-hero-wrapper .species-hero-banner .container {
-  min-height: 70px;
+  min-height: 0;
 }
+
+.db-hero-wrapper .species-hero-banner p:last-child {
+  margin-bottom: 0;
+}
+
 
 .db-workspace {
   max-width: 1050px;
