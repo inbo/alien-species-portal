@@ -630,6 +630,7 @@ a.shiny-download-link:focus,
 .tab-pane[data-value="start"] {
   width: 100vw;
   margin-left: calc(-50vw + 50%);
+  background-color: #ffffff;
 }
 
 .front-hero-wrapper {
@@ -639,19 +640,18 @@ a.shiny-download-link:focus,
   min-height: 400px;
   max-height: 820px;
   overflow: hidden;
-  background: #1b2820 url("carousel_1.jpg") center center / cover no-repeat;
-}
-
-/* Hide uninitialized Slick DOM until JS finishes calculating slide positions */
-.front-hero-wrapper .slick-slider:not(.slick-initialized) {
+  background-color: #ffffff;
   opacity: 0;
-  visibility: hidden;
+  transition: opacity 0.45s ease-out;
 }
 
-.front-hero-wrapper .slick-slider.slick-initialized {
+.front-hero-wrapper.hero-carousel-ready {
   opacity: 1;
-  visibility: visible;
-  transition: opacity 0.25s ease-in;
+}
+
+.front-hero-wrapper #hero_carousel {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .front-hero-wrapper .slick-slider,
@@ -662,15 +662,6 @@ a.shiny-download-link:focus,
   height: 100% !important;
 }
 
-@keyframes heroKenBurnsZoom {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.06);
-  }
-}
-
 .front-hero-wrapper .slick-slide img {
   width: 100% !important;
   height: 100% !important;
@@ -678,12 +669,13 @@ a.shiny-download-link:focus,
   object-position: center center;
   display: block;
   transform: scale(1);
-  will-change: transform;
+  transition: transform 7.5s ease-out;
 }
 
-.front-hero-wrapper .slick-slide.slick-active img {
-  animation: heroKenBurnsZoom 7.5s ease-out forwards;
+.front-hero-wrapper.hero-carousel-ready .slick-slide.slick-active img {
+  transform: scale(1.06);
 }
+
 .front-hero-wrapper .slick-dots {
   bottom: 8px !important;
   margin-top: 0 !important;
