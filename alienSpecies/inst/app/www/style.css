@@ -77,7 +77,7 @@ footer {
 }
 
 /* ==========================================================================
-   2. Navbar, Language Controls & Download Buttons
+2. Navbar, Language Controls & Download Buttons
    ========================================================================== */
 
 .navbar > .container {
@@ -163,7 +163,7 @@ a.shiny-download-link:focus,
 }
 
 /* ==========================================================================
-   3. Shared Components (Tooltips, Info Boxes, Dashboard Cards, FAQ, Radio Tiles)
+3. Shared Components (Tooltips, Info Boxes, Dashboard Cards, FAQ, Radio Tiles)
    ========================================================================== */
 
 .jumbotron h1 {
@@ -624,7 +624,7 @@ a.shiny-download-link:focus,
 }
 
 /* ==========================================================================
-   4. Start Page Hero Slideshow & Bottom Navigation Tiles
+4. Start Page Hero Slideshow & Bottom Navigation Tiles
    ========================================================================== */
 
 .tab-pane[data-value="start"] {
@@ -842,7 +842,7 @@ a.shiny-download-link:focus,
 }
 
 /* ==========================================================================
-   5. Shared Curved Hero Banners & Pre-Render Layout Shift Prevention
+5. Shared Curved Hero Banners & Pre-Render Layout Shift Prevention
    ========================================================================== */
 
 .species-hero-wrapper {
@@ -930,7 +930,7 @@ a.shiny-download-link:focus,
 }
 
 /* ==========================================================================
-   6. Shared Content Cards, Sub-Tabs & Collapsible Methodology Toggles
+6. Shared Content Cards, Sub-Tabs & Collapsible Methodology Toggles
    ========================================================================== */
 
 /* Sub-Tab Bar (Species & Checklist pages) */
@@ -1133,7 +1133,7 @@ a.shiny-download-link:focus,
 }
 
 /* ==========================================================================
-   7. Species Information Page (Floating Filter Card + Sticky Sidebar)
+7. Species Information Page (Floating Filter Card + Sticky Sidebar)
    ========================================================================== */
 
 .species-filter-card {
@@ -1371,7 +1371,7 @@ a.shiny-download-link:focus,
 }
 
 /* ==========================================================================
-   8. Checklist Indicators Page (Filter Card, KPI Strip & Plotly Constraints)
+8. Checklist Indicators Page (Filter Card, KPI Strip & Plotly Constraints)
    ========================================================================== */
 
 .checklist-filter-card {
@@ -1498,7 +1498,7 @@ a.shiny-download-link:focus,
 /* Checklist Workspace & Nested Widget Constraints */
 .checklist-workspace {
   width: 96% !important;
-  max-width: 1440px !important;
+  max-width: 1620px !important;
   margin-bottom: 60px;
 }
 
@@ -1540,8 +1540,128 @@ a.shiny-download-link:focus,
   max-width: 100% !important;
 }
 
+/* Checklist Table Top Links & Spacing */
+.checklist-table-controls {
+  margin-top: 6px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist-table-controls a.action-button,
+.checklist-table-controls a.action-button span {
+  font-size: 16px !important;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.checklist-table-container {
+  margin-top: 8px;
+}
+
+/* Keep DataTables comfortably inside the white card with aligned headers & smooth scroll */
+#checklist_main_col .dataTables_wrapper {
+  width: 100%;
+  padding-left: 4px;
+  padding-right: 4px;
+  box-sizing: border-box;
+}
+
+#checklist_main_col .dataTables_length,
+#checklist_main_col .dataTables_filter {
+  margin-bottom: 16px;
+}
+
+#checklist_main_col .dataTables_scroll {
+  margin-bottom: 12px;
+}
+
+#checklist_main_col .dataTables_scrollHeadInner,
+#checklist_main_col .dataTables_scrollHeadInner table.dataTable,
+#checklist_main_col .dataTables_scrollBody table.dataTable {
+  min-width: 100%;
+  margin-bottom: 0 !important;
+  box-sizing: border-box;
+}
+
+#checklist_main_col table.dataTable th,
+#checklist_main_col table.dataTable td {
+  padding: 10px 12px !important;
+  font-size: 16px;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+#checklist_main_col table.dataTable td.first-obs-col {
+  white-space: nowrap !important;
+}
+
+#checklist_main_col table.dataTable th:last-child,
+#checklist_main_col table.dataTable td:last-child {
+  padding-right: 16px !important;
+  white-space: nowrap;
+}
+
+/* Compact Pathway Category & Expandable Subcategory Toggle in Checklist Table */
+.pathway-cell-summary {
+  font-weight: 600;
+  font-size: 16px;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.pathway-cell-details {
+  margin-top: 6px;
+}
+
+.pathway-cell-details summary {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #356196;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.pathway-cell-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.pathway-cell-details summary::before {
+  content: "+ ";
+}
+
+.pathway-cell-details[open] summary::before {
+  content: "− ";
+}
+
+.pathway-cell-full,
+.pathway-cell-full strong {
+  margin-top: 6px;
+  padding: 8px 10px;
+  background-color: #f8fafd;
+  border-left: 3px solid #356196;
+  border-radius: 0 6px 6px 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #334155;
+  width: 100%;
+  min-width: 220px;
+  box-sizing: border-box;
+}
+
+/* Remove extra box padding/border from <strong> inside .pathway-cell-full */
+.pathway-cell-full strong {
+  margin-top: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
 /* ==========================================================================
-   9. Responsive Breakpoints
+9. Responsive Breakpoints
    ========================================================================== */
 
 @media (max-width: 1440px) {
