@@ -207,9 +207,13 @@ tagList(
                  if (!container) return;
 
                  // 1. Split multiple blue headings inside a single module into separate white cards
+                 //    (ignoring Shiny validation messages like "No data available")
                  container.querySelectorAll(".species-section-card").forEach(function(card) {
                    var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
-                     return !h.closest(".well, .modal, .panel");
+                     if (h.closest(".well, .modal, .panel, .shiny-output-error, .shiny-output-error-validation")) return false;
+                     var txt = (h.textContent || "").trim().toLowerCase();
+                     if (txt === "no data available" || txt === "geen gegevens beschikbaar" || txt === "aucune donnée disponible") return false;
+                     return true;
                    });
                    if (headings.length > 1) {
                      for (var i = 1; i < headings.length; i++) {
