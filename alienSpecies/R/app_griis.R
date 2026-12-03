@@ -25,35 +25,47 @@ griisServer <- function(id, exotenData, species, language) {
       req(species())
       language()
       
-      # `input$species_choice` is a taxonKey from the occurrence cube (be_alientaxa_info.csv),
-      # a different id space than exotenData$key - species name is the only reliable join field
       row <- exotenData[exotenData$species == species() & exotenData$locality == "België", ]
       
       validate(need(nrow(row) > 0, translate("noData")$title))
       
+      isMissingVal <- function(x) {
+        is.null(x) || length(x) == 0 || is.na(x) ||
+          !nzchar(trimws(as.character(x))) ||
+          toupper(trimws(as.character(x))) %in% c("NA", "NAN", "NULL")
+      }
+      
+      safeTranslate <- function(x) {
+        if (isMissingVal(x)) return(NA_character_)
+        res <- tryCatch(translate(as.character(x)), error = function(e) NULL)
+        if (is.list(res) && !is.null(res$title) && length(res$title) > 0 &&
+            !isMissingVal(res$title[1])) {
+          as.character(res$title[1])
+        } else {
+          as.character(x)
+        }
+      }
+      
       vernacularName <- row[[paste0("vernacular_name_", language())]][1]
+      habitatVal <- safeTranslate(row$habitat[1])
+      doeVal <- safeTranslate(row$degree_of_establishment[1])
       
-      # Translate habitat, degree of establishment, and pathways using the active language
-      habitatVal <- translate(row$habitat[1])$title
-      if (is.null(habitatVal) || !nzchar(habitatVal)) habitatVal <- row$habitat[1]
+      pw1Raw <- row$pathway_level1[1]
+      pw2Raw <- row$pathway_level2[1]
+      pw1Val <- safeTranslate(pw1Raw)
       
-      doeVal <- translate(row$degree_of_establishment[1])$title
-      if (is.null(doeVal) || !nzchar(doeVal)) doeVal <- row$degree_of_establishment[1]
-      
-      pw1Val <- translate(row$pathway_level1[1])$title
-      if (is.null(pw1Val) || !nzchar(pw1Val)) pw1Val <- row$pathway_level1[1]
-      
-      pw2Key <- paste(row$pathway_level1[1], row$pathway_level2[1], sep = "_")
-      pw2Val <- translate(pw2Key)$title
-      if (is.null(pw2Val) || !nzchar(pw2Val)) pw2Val <- row$pathway_level2[1]
-      
-      pathway <- if (is.na(row$pathway_level2[1]) || !nzchar(row$pathway_level2[1])) {
+      pathway <- if (isMissingVal(pw1Raw)) {
+        NA_character_
+      } else if (isMissingVal(pw2Raw)) {
         pw1Val
       } else {
+        pw2Val <- safeTranslate(paste(pw1Raw, pw2Raw, sep = "_"))
+        if (identical(pw2Val, paste(pw1Raw, pw2Raw, sep = "_"))) {
+          pw2Val <- safeTranslate(pw2Raw)
+        }
         paste(pw1Val, pw2Val, sep = ": ")
       }
       
-      # Same columns (and labels) as the Checklist Indicators > Taxa table
       labelKeys <- c("species", "vernacular_name_col", "gbifLink", "habitat",
                      "first_observed", "last_observed", "degree_of_establishment", "pathway",
                      "sourceLink")
@@ -63,13 +75,29 @@ griisServer <- function(id, exotenData, species, language) {
         fieldLabels[gbifIdx] <- "GBIF taxonkey"
       }
       
-      values <- c(row$species[1], vernacularName, row$gbifLink[1], habitatVal,
-                  row$first_observed[1], row$last_observed[1], doeVal,
-                  pathway, row$sourceLink[1])
+      values <- c(
+        as.character(row$species[1]),
+        as.character(vernacularName),
+        as.character(row$gbifLink[1]),
+        habitatVal,
+        as.character(row$first_observed[1]),
+        as.character(row$last_observed[1]),
+        doeVal,
+        pathway,
+        as.character(row$sourceLink[1])
+      )
+      
+      # Normalize all missing / "NA" values consistently to "—"
+      values <- vapply(values, function(v) {
+        if (isMissingVal(v)) "\u2014" else as.character(v)
+      }, character(1))
       
       DT::datatable(
         data.frame(field = fieldLabels, value = values),
-        rownames = FALSE, colnames = c("", ""), escape = FALSE,
+        rownames = FALSE,
+        colnames = c("", ""),
+        escape = FALSE,
+        selection = "none",
         options = list(dom = "t", paging = FALSE)
       )
       
