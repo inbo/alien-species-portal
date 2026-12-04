@@ -37,7 +37,7 @@ speciesPhotoInfo <- reactive({
   for (ext in c("jpg", "jpeg", "png", "webp")) {
     local_rel <- file.path("species", paste0(tkey, ".", ext))
     if (file.exists(system.file("app", "www", local_rel, package = "alienSpecies"))) {
-      return(list(url = file.path("www", local_rel), credit = "INBO"))
+      return(list(url = file.path("www", local_rel), credit = "INBO", is_gbif = FALSE))
     }
   }
   
@@ -60,9 +60,10 @@ speciesPhotoInfo <- reactive({
             } else if (!is.null(rec$recordedBy) && nzchar(rec$recordedBy)) {
               rec$recordedBy
             } else {
-              "GBIF"
+              NULL
             }
-            return(list(url = m$identifier, credit = holder))
+            credit_str <- if (!is.null(holder)) paste0(holder, " (GBIF)") else "GBIF"
+            return(list(url = m$identifier, credit = credit_str, is_gbif = TRUE))
           }
         }
       }
@@ -83,8 +84,13 @@ speciesPhotoInfo <- reactive({
       if (!is.null(parsed$results) && is.data.frame(parsed$results) && nrow(parsed$results) > 0) {
         imgs <- parsed$results[parsed$results$type == "StillImage" & !is.na(parsed$results$identifier), ]
         if (nrow(imgs) > 0) {
-          holder <- if ("rightsHolder" %in% names(imgs) && !is.na(imgs$rightsHolder[1])) imgs$rightsHolder[1] else "GBIF"
-          return(list(url = imgs$identifier[1], credit = holder))
+          holder <- if ("rightsHolder" %in% names(imgs) && !is.na(imgs$rightsHolder[1]) && nzchar(imgs$rightsHolder[1])) {
+            imgs$rightsHolder[1]
+          } else {
+            NULL
+          }
+          credit_str <- if (!is.null(holder)) paste0(holder, " (GBIF)") else "GBIF"
+          return(list(url = imgs$identifier[1], credit = credit_str, is_gbif = TRUE))
         }
       }
     }
@@ -107,6 +113,11 @@ output$species_photo_box <- renderUI({
   
   req(taxonName())
   photo <- speciesPhotoInfo()
+  photoLabel <- tryCatch(translate("photo")$title, error = function(e) NULL)
+  if (is.null(photoLabel) || !nzchar(photoLabel)) {
+    photoLabel <- switch(results$language, "nl" = "Foto", "fr" = "Photo", "Photo")
+  }
+  photoLabel <- paste0(toupper(substr(photoLabel, 1, 1)), substr(photoLabel, 2, nchar(photoLabel)))
   
   tags$div(class = "species-photo-header",
            if (!is.null(photo)) {
@@ -119,7 +130,7 @@ output$species_photo_box <- renderUI({
                         )
                ),
                tags$div(class = "species-photo-credit",
-                        icon("camera"), paste("Photo:", photo$credit)
+                        icon("camera"), paste0(" ", photoLabel, ": ", photo$credit)
                )
              )
            } else {
@@ -890,7 +901,6 @@ observe({
   )
   
 })
-
 
 # Risk maps
 ## test with "Psittacula krameri"
