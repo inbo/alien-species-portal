@@ -22,6 +22,11 @@ simpleHTMLPageServer <- function(id, language) {
       translate(id = id)$title  
     })
     
+    output$categories_title <- renderUI({
+      res <- translate(id = "faq_categories")$title
+      if (!is.null(res) && !is.na(res) && nzchar(res)) res else "Categories"
+    })
+    
     output$hero <- renderUI({
       trans <- translate(id = id)
       subtitle <- if (!is.null(trans$description) && !is.na(trans$description) && nzchar(trans$description)) {
@@ -84,7 +89,7 @@ simpleHTMLPageUI <- function(id) {
             class = "faq-sidebar-wrapper",
             tags$div(
               class = "faq-sidebar-card",
-              tags$h3(class = "faq-sidebar-title", "Categories"),
+              tags$h3(class = "faq-sidebar-title", uiOutput(ns("categories_title"), inline = TRUE)),
               tags$ul(id = ns("category_nav"), class = "faq-category-list")
             )
           ),
@@ -96,32 +101,27 @@ simpleHTMLPageUI <- function(id) {
           )
         )
       ),
-      # Convert rendered FAQ HTML into Category Sidebar (defaulting to Functionalities) + Proposal 1 Accordion Cards
+      # Convert rendered FAQ HTML into Category Sidebar + Accordion Cards (re-runs automatically on language switch)
       tags$script(HTML(sprintf("
         (function() {
           var rightColId = '%s';
           var navId = '%s';
+          var activeCatIndex = 0;
 
           function buildFaqAccordion() {
             var rightCol = document.getElementById(rightColId);
             var navList = document.getElementById(navId);
             if (!rightCol || !navList) return;
 
-            // Find all h2 (categories) and h3 (questions) anywhere inside the right column
-            var h2List = Array.from(rightCol.querySelectorAll('h2')).filter(function(el) {
-              return !el.classList.contains('faq-category-heading');
-            });
             var h3List = Array.from(rightCol.querySelectorAll('h3'));
             if (h3List.length === 0) return;
 
-            // Find the common container that holds the rendered FAQ HTML
             var renderHost = rightCol.querySelector('.shiny-html-output') || h3List[0].parentElement;
-            if (!renderHost || renderHost.dataset.faqBuilt === 'true') return;
+            if (!renderHost || renderHost.querySelector('.faq-sections-container')) return;
 
             // Remove duplicate top h1 (already shown in the curved hero banner)
             rightCol.querySelectorAll('h1').forEach(function(h1) { h1.remove(); });
 
-            // Walk all elements in document order inside renderHost
             var categories = [];
             var currentCat = null;
             var currentBody = null;
@@ -143,7 +143,6 @@ simpleHTMLPageUI <- function(id) {
               return categories[categories.length - 1];
             }
 
-            // Collect all H2s, H3s, and content blocks (P, UL, OL, DIV without nested H2/H3) in order
             var walker = document.createTreeWalker(renderHost, NodeFilter.SHOW_ELEMENT, null, false);
             var elements = [];
             var node;
@@ -152,7 +151,6 @@ simpleHTMLPageUI <- function(id) {
               if (tag === 'H2' || tag === 'H3') {
                 elements.push(node);
               } else if (tag === 'P' || tag === 'UL' || tag === 'OL' || tag === 'BLOCKQUOTE' || tag === 'PRE') {
-                // Only add top-level content blocks (skip <p> inside <li>)
                 if (!node.closest('li')) {
                   elements.push(node);
                 }
@@ -204,37 +202,41 @@ simpleHTMLPageUI <- function(id) {
 
             renderHost.innerHTML = '';
             renderHost.appendChild(newContainer);
-            renderHost.dataset.faqBuilt = 'true';
 
-            // Populate left sidebar with clean rectangular buttons (no count numbers)
             navList.innerHTML = '';
 
-            function selectCategory(catId) {
-              navList.querySelectorAll('.faq-cat-btn').forEach(function(btn) {
-                btn.classList.toggle('active', btn.dataset.targetCat === catId);
+            var validCategories = categories.filter(function(c) { return c.count > 0; });
+            if (activeCatIndex >= validCategories.length) {
+              activeCatIndex = 0;
+            }
+
+            function selectCategory(idx) {
+              activeCatIndex = idx;
+              var targetId = validCategories[idx].id;
+              navList.querySelectorAll('.faq-cat-btn').forEach(function(btn, bIdx) {
+                btn.classList.toggle('active', bIdx === idx);
               });
               newContainer.querySelectorAll('.faq-category-group').forEach(function(grp) {
-                grp.style.display = (grp.dataset.category === catId) ? '' : 'none';
+                grp.style.display = (grp.dataset.category === targetId) ? '' : 'none';
               });
             }
 
-            var validCategories = categories.filter(function(c) { return c.count > 0; });
             validCategories.forEach(function(cat, idx) {
               var li = document.createElement('li');
               var btn = document.createElement('button');
               btn.type = 'button';
-              btn.className = 'faq-cat-btn' + (idx === 0 ? ' active' : '');
+              btn.className = 'faq-cat-btn' + (idx === activeCatIndex ? ' active' : '');
               btn.dataset.targetCat = cat.id;
               btn.textContent = cat.title;
               btn.addEventListener('click', function() {
-                selectCategory(cat.id);
+                selectCategory(idx);
               });
               li.appendChild(btn);
               navList.appendChild(li);
             });
 
             if (validCategories.length > 0) {
-              selectCategory(validCategories[0].id);
+              selectCategory(activeCatIndex);
             }
           }
 
@@ -248,6 +250,11 @@ simpleHTMLPageUI <- function(id) {
               buildFaqAccordion();
             });
             observer.observe(rightCol, { childList: true, subtree: true });
+            $(document).on('shiny:value', function(e) {
+              if (e.target && rightCol.contains(e.target)) {
+                setTimeout(buildFaqAccordion, 0);
+              }
+            });
             buildFaqAccordion();
           }
 
