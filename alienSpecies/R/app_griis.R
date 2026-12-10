@@ -87,13 +87,16 @@ griisServer <- function(id, exotenData, species, language) {
         as.character(row$sourceLink[1])
       )
       
-      # Normalize all missing / "NA" values consistently to "—"
+      # Normalize all missing / "NA" values consistently to "—" (strip names so data.frame never fails)
       values <- vapply(values, function(v) {
         if (isMissingVal(v)) "\u2014" else as.character(v)
-      }, character(1))
+      }, character(1), USE.NAMES = FALSE)
+      
+      fieldLabels <- unname(as.character(fieldLabels))
+      fieldLabels[is.na(fieldLabels)] <- ""
       
       DT::datatable(
-        data.frame(field = fieldLabels, value = values),
+        data.frame(field = fieldLabels, value = values, row.names = NULL, stringsAsFactors = FALSE),
         rownames = FALSE,
         colnames = c("", ""),
         escape = FALSE,
