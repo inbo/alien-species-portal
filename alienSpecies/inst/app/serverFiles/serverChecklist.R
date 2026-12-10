@@ -415,37 +415,62 @@ output$checklist_kpi_cards <- renderUI({
     na.rm = TRUE
   )
   established_taxa <- format(n_est, big.mark = ",")
-  
-  # Top pathway (excluding Unknown / NA) - sentence case with adaptive smaller font for multi-word values
+
+  # Top pathway (excluding Unknown / NA) - count per unique taxon-pathway pair
   unk <- tolower(unknownValue())
-  pw_vals <- as.character(subData$pathway_level1)
-  pw_valid <- pw_vals[!is.na(pw_vals) & nzchar(pw_vals) & !tolower(pw_vals) %in% c("unknown", unk)]
+  pw_dt <- unique(subData[, .(key, pathway_level1 = as.character(pathway_level1))])
+  pw_valid <- pw_dt$pathway_level1[
+    !is.na(pw_dt$pathway_level1) &
+      nzchar(pw_dt$pathway_level1) &
+      !tolower(pw_dt$pathway_level1) %in% c("unknown", unk)
+  ]
   
   top_pathway_full <- "—"
-  top_pathway <- "—"
+  top_pathway_ui <- "—"
   
   if (length(pw_valid) > 0) {
-    raw_pw <- names(sort(table(pw_valid), decreasing = TRUE))[1]
-    top_pathway <- paste0(toupper(substr(raw_pw, 1, 1)), tolower(substr(raw_pw, 2, nchar(raw_pw))))
-    top_pathway_full <- top_pathway
+    pw_counts <- sort(table(pw_valid), decreasing = TRUE)
+    top_pws <- names(pw_counts)[pw_counts == pw_counts[1]]
+    top_pws <- paste0(toupper(substr(top_pws, 1, 1)), tolower(substr(top_pws, 2, nchar(top_pws))))
+    
+    top_pathway_full <- paste(top_pws, collapse = " / ")
+    top_pathway_ui <- if (length(top_pws) > 1) {
+      HTML(paste(htmltools::htmlEscape(top_pws), collapse = "<br>"))
+    } else {
+      top_pws[1]
+    }
   }
   
-  pw_class <- if (grepl("\\s", top_pathway)) {
+  pw_class <- if (grepl("\\s|/", top_pathway_full)) {
     "checklist-kpi-value checklist-kpi-value-sm"
   } else {
     "checklist-kpi-value"
   }
   
-  # Top origin (native_continent_translate, excluding Unknown / NA)
-  orig_vals <- as.character(subData$native_continent_translate)
-  orig_valid <- orig_vals[!is.na(orig_vals) & nzchar(orig_vals) & !tolower(orig_vals) %in% c("unknown", unk)]
-  top_origin <- if (length(orig_valid) > 0) {
-    names(sort(table(orig_valid), decreasing = TRUE))[1]
-  } else {
-    "—"
+  # Top origin (native_continent_translate, excluding Unknown / NA) - count per unique taxon-origin pair
+  orig_dt <- unique(subData[, .(key, native_continent_translate = as.character(native_continent_translate))])
+  orig_valid <- orig_dt$native_continent_translate[
+    !is.na(orig_dt$native_continent_translate) &
+      nzchar(orig_dt$native_continent_translate) &
+      !tolower(orig_dt$native_continent_translate) %in% c("unknown", "undefined", unk)
+  ]
+  
+  top_origin_full <- "—"
+  top_origin_ui <- "—"
+  
+  if (length(orig_valid) > 0) {
+    orig_counts <- sort(table(orig_valid), decreasing = TRUE)
+    top_origs <- names(orig_counts)[orig_counts == orig_counts[1]]
+    
+    top_origin_full <- paste(top_origs, collapse = " / ")
+    top_origin_ui <- if (length(top_origs) > 1) {
+      HTML(paste(htmltools::htmlEscape(top_origs), collapse = "<br>"))
+    } else {
+      top_origs[1]
+    }
   }
   
-  orig_class <- if (grepl("\\s", top_origin)) {
+  orig_class <- if (grepl("\\s|/", top_origin_full)) {
     "checklist-kpi-value checklist-kpi-value-sm"
   } else {
     "checklist-kpi-value"
@@ -461,11 +486,11 @@ output$checklist_kpi_cards <- renderUI({
                     tags$div(class = "checklist-kpi-label", lbl_est)
            ),
            tags$div(class = "checklist-kpi-card",
-                    tags$div(class = pw_class, title = top_pathway_full, top_pathway),
+                    tags$div(class = pw_class, title = top_pathway_full, top_pathway_ui),
                     tags$div(class = "checklist-kpi-label", lbl_pw)
            ),
            tags$div(class = "checklist-kpi-card",
-                    tags$div(class = orig_class, title = top_origin, top_origin),
+                    tags$div(class = orig_class, title = top_origin_full, top_origin_ui),
                     tags$div(class = "checklist-kpi-label", lbl_orig)
            )
   )
