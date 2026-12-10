@@ -174,7 +174,7 @@ plotModuleServer <- function(id, plotFunction, data,
       argList <- reactive({
           
           if (nrow(subData()) == 0) {
-            output$plotMessage <- renderUI(tagList(tags$br(), tags$h4(translate("noData")$title)))
+            output$plotMessage <- renderUI(tags$div(class = "no-data-message", translate("noData")$title))
 
             argList <- NULL
           } else {

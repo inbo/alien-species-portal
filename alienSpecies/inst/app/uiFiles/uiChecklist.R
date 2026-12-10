@@ -140,6 +140,7 @@ tagList(
              )
            ),
            
+           
            # Safe helper: tucks description text under each blue heading into a toggle box,
            # ensures cards on the active tab are expanded by default, and fits Plotly widgets
            tags$script(HTML('
@@ -210,9 +211,10 @@ tagList(
                  //    (ignoring Shiny validation messages like "No data available")
                  container.querySelectorAll(".species-section-card").forEach(function(card) {
                    var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
-                     if (h.closest(".well, .modal, .panel, .shiny-output-error, .shiny-output-error-validation")) return false;
-                     var txt = (h.textContent || "").trim().toLowerCase();
-                     if (txt === "no data available" || txt === "geen gegevens beschikbaar" || txt === "aucune donnée disponible") return false;
+                     if (
+                       h.classList.contains("shiny-output-error-validation") ||
+                       h.closest(".well, .modal, .panel, .shiny-output-error, .shiny-output-error-validation, [id$=\'-plotMessage\']")
+                     ) return false;
                      return true;
                    });
                    if (headings.length > 1) {

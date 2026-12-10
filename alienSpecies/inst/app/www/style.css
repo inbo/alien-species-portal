@@ -946,6 +946,11 @@ a.shiny-download-link:focus,
   gap: 4px;
 }
 
+/*No white cards in sub tabs are shown when no data are available */
+#checklist_main_col.checklist-no-data > .tabbable > .tab-content {
+  display: none !important;
+}
+
 #species_main_col > .tabbable > .nav-tabs > li > a {
   border: none;
   border-bottom: 3px solid transparent;

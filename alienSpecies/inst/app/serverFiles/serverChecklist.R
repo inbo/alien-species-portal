@@ -472,6 +472,16 @@ output$checklist_kpi_cards <- renderUI({
 })
 
 
+### Don't show anything when there are no data
+observe({
+  subData <- results$exoten_data()
+  hasData <- !is.null(subData) && nrow(subData) > 0
+  shinyjs::toggleClass(id = "checklist_main_col", class = "checklist-no-data", condition = !hasData)
+})
+
+
+
+
 ### Update tabpage wrt URL link
 ### -----------------
 
