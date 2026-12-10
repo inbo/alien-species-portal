@@ -219,10 +219,12 @@ tableIndicatorsServer <- function(id, exotenData, unionlistData, occurrenceData)
                                  selection = "none",
                                  colnames = columnNames,
                                  escape = FALSE, # display HTML code
+                                 extensions = "FixedColumns",
                                  options = list(
                                    pageLength = 5,
                                    scrollX = TRUE,
                                    autoWidth = TRUE,
+                                   fixedColumns = list(leftColumns = 2),
                                    columnDefs = list(
                                      list(visible = FALSE, targets = columnsHide),
                                      list(width = "165px", targets = speciesCol),

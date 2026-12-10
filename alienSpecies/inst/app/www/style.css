@@ -1560,6 +1560,9 @@ a.shiny-download-link:focus,
   margin-top: 8px;
 }
 
+/* Add a dotted border to the Checklist table on the right of the second column */
+table.dataTable thead th.dtfc-fixed-left:nth-child(2), table.dataTable tbody td.dtfc-fixed-left:nth-child(2), .DTFC_LeftWrapper table.dataTable thead th:nth-child(2), .DTFC_LeftWrapper table.dataTable tbody td:nth-child(2) { border-right: 1px dotted #cbd5e1 !important; }
+
 /* Keep DataTables comfortably inside the white card with aligned headers & smooth scroll */
 #checklist_main_col .dataTables_wrapper {
   width: 100%;
