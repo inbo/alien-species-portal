@@ -30,7 +30,90 @@ shinyUI(
             subtree: true 
             });
             });
-            "))
+            ")),
+      
+      tags$script(HTML("
+(function() {
+
+  function attachHeroCarousel() {
+    var wrapper = document.querySelector('.front-hero-wrapper');
+    if (!wrapper || wrapper.classList.contains('hero-carousel-ready')) return;
+
+    var $slider = $('#hero_carousel .slick-slider');
+    if (!$slider.length || !$slider.hasClass('slick-initialized')) return;
+
+    if (wrapper.dataset.heroInitializing === 'true') return;
+    wrapper.dataset.heroInitializing = 'true';
+
+    var img = $slider.find('.slick-current img')[0];
+
+    function revealHero() {
+      if (wrapper.classList.contains('hero-carousel-ready')) return;
+      requestAnimationFrame(function() {
+        if ($.fn.slick && $slider.hasClass('slick-initialized')) {
+          $slider.slick('setPosition');
+        }
+        requestAnimationFrame(function() {
+          if ($.fn.slick && $slider.hasClass('slick-initialized')) {
+            $slider.slick('setPosition');
+            $slider.slick('slickPlay');
+          }
+          wrapper.classList.add('hero-carousel-ready');
+        });
+      });
+    }
+
+    if (!img || img.complete) {
+      revealHero();
+    } else {
+      $(img).one('load error', revealHero);
+      setTimeout(revealHero, 800);
+    }
+  }
+
+  $(document).on('shiny:connected shiny:value shiny:visualchange', function() {
+    attachHeroCarousel();
+    setTimeout(attachHeroCarousel, 150);
+  });
+
+  var bodyObserver = new MutationObserver(attachHeroCarousel);
+  if (document.body) {
+    bodyObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  } else {
+    document.addEventListener('DOMContentLoaded', function() {
+      bodyObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    });
+  }
+
+  // Recalculate when returning to the start tab
+  $(document).on(
+    'shown.bs.tab',
+    'a[data-value=\"start\"], a[href*=\"start\"]',
+    function() {
+      attachHeroCarousel();
+      var $slider = $('#hero_carousel .slick-slider');
+      if ($slider.length && $slider.hasClass('slick-initialized')) {
+        requestAnimationFrame(function() {
+          $slider.slick('setPosition');
+          $slider.slick('slickPlay');
+        });
+      }
+      window.dispatchEvent(new Event('resize'));
+    }
+  );
+
+})();
+"))
     ),
     
     ## Header

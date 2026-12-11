@@ -65,22 +65,42 @@ plotTrias <- function(triasFunction, df, triasArgs = NULL,
       if (triasFunction == "apply_gam") {
         
         newLabels <- sapply(3:0, function(i)
-            translate(paste0("gam_", i))$title)
+          translate(paste0("gam_", i))$title)
         names(newLabels) <- as.character(3:0)
         
-        # update title
-        myPlot <- myPlot %>% plotly::layout(title = paste0(
-            triasArgs$y_label, " GAM - ", triasArgs$name, " (", triasArgs$taxon_key, ") - ",
-            paste(c(if (!is.null(triasArgs$baseline_var))
-              translate("correctBias")$title,
-            if (all(resultFct$output$protected))
-              translate("protectAreas")$title), collapse = " & "),
-          " from ", min(df$year, na.rm = TRUE), " to ", max(df$year, na.rm = TRUE),
+        # Ensure Observations vs Occupancy label is distinct
+        yLabel <- if (identical(triasArgs$y_var, "obs")) {
+          lbl <- translate("number_of_observations")$title
+          if (is.null(lbl) || !nzchar(lbl) || identical(lbl, "number_of_observations")) "Number of observations" else lbl
+        } else {
+          triasArgs$y_label
+        }
+        
+        # Clean 2-line title: Line 1 = "<Metric> GAM - <Species> (<taxonKey>)", Line 2 = "<filters> from <min> to <max> in <region>"
+        line1 <- paste0(yLabel, " GAM - ", triasArgs$name, " (", triasArgs$taxon_key, ")")
+        filterTxt <- paste(c(
+          if (!is.null(triasArgs$baseline_var))
+            translate("correctBias")$title,
+          if (all(resultFct$output$protected))
+            translate("protectAreas")$title
+        ), collapse = " & ")
+        line2 <- paste0(
+          if (nzchar(filterTxt)) paste0(filterTxt, " - ") else "",
+          "from ", min(df$year, na.rm = TRUE), " to ", max(df$year, na.rm = TRUE),
           " in ",
           if (all(c("flanders", "wallonia", "brussels") %in% selectedRegions))
             translate("Belgi\u00EB")$title else
-            paste(translate(selectedRegions)$title, collapse = ", ")
-          ))
+              paste(translate(selectedRegions)$title, collapse = ", ")
+        )
+        wrappedTitle <- paste0(line1, "<br>", line2)
+        
+        # Update title and y-axis label
+        myPlot <- myPlot %>% plotly::layout(
+          title = list(text = wrappedTitle, font = list(size = 13)),
+          yaxis = list(title = yLabel),
+          margin = list(t = 58)
+        )
+        
         # move annotation to the left
         if (any(grepl("The status cannot", myPlot$x$data[[2]]$text))) {
           myPlot$x$data[[2]]$x <- tail(sort(myPlot$x$data[[1]]$x), n = 3)

@@ -121,11 +121,13 @@ tagList(
                                   
                                   tabPanel(titleModuleUI(id = "species_indicators"),
                                            value = "species_indicators",
-                                           tags$div(class = "species-section-card",
-                                                    plotTriasUI(id = "indicators_gamObservations", showPlotDefault = TRUE)
-                                           ),
-                                           tags$div(class = "species-section-card",
-                                                    plotTriasUI(id = "indicators_gamOccupancy", showPlotDefault = TRUE)
+                                           tags$div(class = "species-section-card gam-combined-card",
+                                                    tags$div(class = "gam-col gam-col-left",
+                                                             plotTriasUI(id = "indicators_gamObservations", showPlotDefault = TRUE)
+                                                    ),
+                                                    tags$div(class = "gam-col gam-col-right",
+                                                             plotTriasUI(id = "indicators_gamOccupancy", showPlotDefault = TRUE)
+                                                    )
                                            ),
                                            tags$div(class = "species-section-card",
                                                     mapRegionsUI(id = "indicators_facet", showUnit = FALSE, facet = TRUE)
@@ -147,7 +149,7 @@ tagList(
                                   
                                   tabPanel(titleModuleUI(id = "species_management"),
                                            value = "species_management",
-                                           tags$div(class = "species-section-card",
+                                           tags$div(class = "species-section-card species-static-html-card",
                                                     uiOutput("species_managementContent")
                                            )
                                   ),
@@ -157,12 +159,14 @@ tagList(
                                            tabsetPanel(id = "species_more",
                                                        tabPanel(titleModuleUI(id = "species_habitats"), value = "species_habitats"),
                                                        tabPanel(titleModuleUI(id = "species_links"), value = "species_links",
-                                                                tags$div(class = "species-section-card species-raw-html-card",
+
+                                                                tags$div(class = "species-section-card species-static-html-card",
+
                                                                          htmlSectionUI("links")
                                                                 )
                                                        ),
                                                        tabPanel(titleModuleUI(id = "species_risk_assessment"), value = "species_risk_management",
-                                                                tags$div(class = "species-section-card",
+                                                                tags$div(class = "species-section-card species-static-html-card",
                                                                          htmlSectionUI("risk_assessment")
                                                                 )
                                                        ),
@@ -191,10 +195,17 @@ tagList(
       var container = document.getElementById("species_main_col");
       if (!container) return;
 
-      // 1. Split multiple blue headings inside a single module into separate white cards except for the links page
-      container.querySelectorAll(".species-section-card:not(.species-raw-html-card)").forEach(function(card) {
+      // 1. Split multiple blue headings inside a single module into separate white cards
+
+      //    (skip static HTML documents and combined side-by-side cards so they stay intact)
+      container.querySelectorAll(".species-section-card:not(.species-static-html-card):not(.gam-combined-card)").forEach(function(card) {
+
         var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
-          return !h.closest(".well, .modal, .panel");
+          if (
+            h.classList.contains("shiny-output-error-validation") ||
+            h.closest(".well, .modal, .panel, .shiny-output-error, .shiny-output-error-validation, [id$=\x27-plotMessage\x27]")
+          ) return false;
+          return true;
         });
         if (headings.length > 1) {
           for (var i = 1; i < headings.length; i++) {
@@ -213,15 +224,21 @@ tagList(
         }
       });
 
-      // 2. Tuck ALL description text under each blue heading into a clickable toggle box except of the links page
-      container.querySelectorAll(".species-section-card:not(.species-raw-html-card)").forEach(function(card) {
-        var heading = card.querySelector("h2, h3, h4");
+      // 2. Tuck ALL description text under each blue heading into a clickable toggle box
+      //    (skip static HTML documents; for combined GAM cards, target the first column only)
+      container.querySelectorAll(".species-section-card:not(.species-static-html-card)").forEach(function(card) {
+        var scope = card.classList.contains("gam-combined-card")
+          ? (card.querySelector(".gam-col:first-child") || card)
+          : card;
+
+        var heading = scope.querySelector("h2, h3, h4");
+
         if (!heading) return;
 
-        var firstWidget = card.querySelector(".well, .shiny-input-container, .shiny-plot-output, .plotly, .leaflet, .datatables, table");
+        var firstWidget = scope.querySelector(".well, .shiny-input-container, .shiny-plot-output, .plotly, .leaflet, .datatables, table");
 
         // Find any text-only elements (p, ul, ol, .help-block, or leaf div/span) between heading and firstWidget
-        var candidates = Array.from(card.querySelectorAll("p, ul, ol, .help-block, div, span")).filter(function(el) {
+        var candidates = Array.from(scope.querySelectorAll("p, ul, ol, .help-block, div, span")).filter(function(el) {
           if (el.closest(".well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly, h2, h3, h4")) return false;
           if (el.contains(heading) || (firstWidget && el.contains(firstWidget))) return false;
           if (el.querySelector("input, select, button, .well, .plotly, .leaflet, .shiny-plot-output, .shiny-image-output, table, img, svg, h2, h3, h4")) return false;
@@ -242,7 +259,7 @@ tagList(
         }
 
         // Reuse existing details box if Shiny added more text asynchronously (like the TriAS documentation link)
-        var details = card.querySelector(".indicator-methodology-details");
+        var details = scope.querySelector(".indicator-methodology-details");
         var body;
         if (!details) {
           details = document.createElement("details");
@@ -279,10 +296,22 @@ tagList(
       observer.observe(mainCol, { childList: true, subtree: true });
     }
 
-    $(document).on("shiny:value", function(event) {
-      if (event.name === "more_info_label") {
-        setTimeout(updateAllLabels, 0);
+
+    // Keep both GAM conditionalPanels collapsed/expanded in sync when clicking the shared title
+    $(document).on("click", "#indicators_gamObservations-linkPlotTrias", function() {
+      var rightLink = document.getElementById("indicators_gamOccupancy-linkPlotTrias");
+      if (rightLink) {
+        rightLink.click();
       }
+    });
+
+    $(document).on("click", "#translate_en, #translate_fr, #translate_nl", function() {
+      setTimeout(updateAllLabels, 100);
+      setTimeout(collapseTextOnly, 300);
+    });
+
+    $(document).on("shiny:value shown.bs.tab", function() {
+
       setTimeout(collapseTextOnly, 100);
     });
 

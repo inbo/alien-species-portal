@@ -1,119 +1,125 @@
 @font-face {
-font-family: "FlandersArtSans";
-src: url("FlandersArtSans-Regular.ttf");
+  font-family: "FlandersArtSans";
+  src: url("FlandersArtSans-Regular.ttf");
 }
 
-*{
+* {
   color: #595959;
   font-family: FlandersArtSans, sans-serif;
   font-size: 16px;
 }
 
-.sliderBlank .form-group .irs .irs-bar {
-background: none;
-border: none;
+body {
+  padding-top: 50px;
+  background-color: #f6f7f9;
 }
 
-
-div#shiny-disconnected-overlay:before {
-	content: "Your session has timed out. Please reload to start a new session";
-	text-align: center;
-	font-size: 50pt;
-	background-color: white;
-	padding: 5%;
-	width: 100%;
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	background: none;
-	border: none;
+h1, h2, h3, h4 {
+  color: #356196;
 }
 
-footer {
-	border-top: 1px solid #eee;
-	height: 150px;
-	padding: 20px 0;
-	margin-top: 20px;
+p, li, label, .form-control {
+  font-size: 16px;
+}
+
+a, a:visited, a:hover, a:active, a:focus {
+  color: #c1c443;
+}
+
+.green-icon {
+  color: #c1c443;
+}
+
+.table-icon-orange {
+  color: orange;
+}
+
+.table-icon-green {
+  color: #E4E517;
 }
 
 .loader {
   min-height: 40px !important;
 }
 
-      
-h1, h2, h3, h4 {
-  color: #356196;
+.long-selectize {
+  padding: 5px 5px 5px 10px;
 }
 
-      
-a, a:visited, a:hover, a:active, a:focus {
-  color: #c1c443;
+.sliderBlank .form-group .irs .irs-bar {
+  background: none;
+  border: none;
 }
 
+.shiny-notification-close {
+  display: none !important;
+}
+
+div#shiny-disconnected-overlay:before {
+  content: "Your session has timed out. Please reload to start a new session";
+  text-align: center;
+  font-size: 50pt;
+  background-color: white;
+  padding: 5%;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+}
+
+footer {
+  border-top: 1px solid #eee;
+  height: 150px;
+  padding: 20px 0;
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+2. Navbar, Language Controls & Download Buttons
+   ========================================================================== */
+
+.navbar > .container {
+  position: relative;
+  width: 96%;
+  max-width: 1600px;
+}
+
+.navbar-brand > div {
+  margin: -13px 50px -13px 0;
+}
 
 #showShare, #translate_en, #translate_fr, #translate_nl, .version {
   font-size: 14px;
   line-height: 20px;
-  color: #595959
+  color: #595959;
 }
 
-
-/*** For the fancy noButton but tiles - radiobuttons ***/
-
-.noButton input[type='radio'] { /* style for radiobutton */
-  visibility: hidden;
-}
-
-.noButton .radio-inline {
-  float: left;
-  margin-bottom: 10px;
-  margin-left: 0px;
-  margin-right: 10px;
-  padding-left: 0;
-}
-      
-.radio-inline input:checked ~ span div {
-  background-image: url("blue-white-pattern.jpg");
-  background-size: 260px 80px;
-}
-
-.radio-inline:hover {
-  box-shadow: 10px 5px 5px #888888;
-}
-
-.radio-tiles-title {
-  font-size: 20px;
-  font-weight: bold;
-  height: 60px;
-  color: #ffffff;
-  background-color: #c04384;
-  text-align: center; /*  horizontal centering*/
-/*  vertical centering*/
+.top-right-controls {
+  float: right;
   display: flex;
-  justify-content: center;
   align-items: center;
+  gap: 14px;
+  height: 50px;
+  margin-right: -15px;
+  white-space: nowrap;
 }
 
-.radio-tiles-image > img {
-  aspect-ratio: 400/270;
+.top-right-controls #shareLink,
+.top-right-controls .lang-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #595959;
 }
 
-.radio-tiles {
-  width: 30%;
-  margin-left: 5px !important; 
-  margin-top: 5px !important;
-  margin-right: 0px;
-  margin-bottom: 20px; 
+.top-right-controls .version-wrapper {
+  margin-left: 14px;
 }
 
-.radio-tiles:hover {
-  box-shadow: 10px 5px 5px #888888;
-}
-
-.radio-tiles:hover > span > .radio-tiles-title {
-  background-color: #456394 !important;
-}
-
+/* Shiny Download Buttons */
 a.shiny-download-link,
 a.shiny-download-link:visited,
 a.shiny-download-link:hover,
@@ -142,126 +148,62 @@ a.shiny-download-link:focus,
   border-radius: 0;
 }
 
-
 .shiny-download-link:hover {
   background-color: #264870;
-  color: #fff; 
+  color: #ffffff;
 }
 
-.shiny-download-link .invisible {
-  background-color: white;
-}
-
+.shiny-download-link .invisible,
 .shiny-download-link:hover .invisible {
   background-color: white;
 }
 
 .fa-download {
- color: #fff;
+  color: #ffffff;
 }
 
-.green-icon {
- color: #c1c443;
-}
-
-p, li, label {
- font-size: 16px
-}
-
-
-.shiny-notification-close {
-  display: none !important;
-}
-
-/*** Button colors ***/
-
-
-.table-icon-orange {
-    color: orange
-}
-
-.table-icon-green {
-	color: #E4E517
-}
-
-
-/*** Navbar ***/
-
-.navbar-brand > div {
-    margin-top: -13px; 
-    margin-bottom: -13px; 
-    margin-left: 0px; 
-    margin-right: 50px;
-}
-
-
-/*** Customize Welcome pages ***/
+/* ==========================================================================
+3. Shared Components (Tooltips, Info Boxes, Dashboard Cards, FAQ, Radio Tiles)
+   ========================================================================== */
 
 .jumbotron h1 {
- font-size: 36px;
+  font-size: 36px;
 }
 
 .jumbotron p {
- font-size: 16px;
+  font-size: 16px;
 }
 
-.long-selectize {
- padding: 5px;
- padding-left: 10px;
-}
-
-.form-control {
- font-size: 16px;
-}
-
-
-/*** Disclaimer info box ***/
-
+/* Disclaimer info box */
 .info-box {
-    background-color: #d1ecf1;
-    border: 1px solid #bee5eb;
-    border-radius: 0.375rem;
-    padding: 1rem;
-    margin-bottom: 30px;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    color: #0c5460;
-    line-height: 1.5;
+  background-color: #d1ecf1;
+  border: 1px solid #bee5eb;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: #0c5460;
+  line-height: 1.5;
 }
+
 .info-icon {
-    background-color: #17a2b8;
-    color: white;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 16px;
-    flex-shrink: 0;
-    margin-top: 2px;
+  background-color: #17a2b8;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
-/* Frontpage footer */
-
-.bottom-banner {
-    position: fixed; 
-    background-color: white; 
-    width: 100%; 
-    bottom: 0px; 
-    padding: 0px; 
-    height: auto;
-    z-index: 100;
-}
-
-.bottom-banner > a > img {
-    margin: 5px;    
-}
-
-
-/*Tooltip styling*/
+/* Tooltip styling */
 .tooltip-wrapper {
   position: relative;
   display: inline-block;
@@ -269,8 +211,9 @@ p, li, label {
   text-decoration: underline;
   cursor: help;
 }
+
 .tooltip-box {
-  display: none;   /* hidden by default */
+  display: none;
   position: absolute;
   bottom: 100%;
   left: 50%;
@@ -280,80 +223,436 @@ p, li, label {
   border: 1px solid #ccc;
   padding: 8px;
   border-radius: 5px;
-  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
   white-space: normal;
-	min-width: max-content;
-	max-width: 700px;
+  min-width: max-content;
+  max-width: 700px;
   text-align: left;
   z-index: 9999;
 }
-/* Show tooltip when hovering the wrapper OR the tooltip itself */
+
 .tooltip-wrapper:hover .tooltip-box,
 .tooltip-box:hover {
   display: block;
 }
 
+/* Other Dashboards Page (Curved Banner + Wide Horizontal Feature Cards) */
+.db-hero-wrapper .species-hero-banner {
+  background: linear-gradient(rgba(20, 32, 24, 0.45), rgba(20, 32, 24, 0.58)),
+              url("banner_dashboards.jpg") center center / cover no-repeat;
+  min-height: 220px;
+  padding: 55px 0 65px 0;
+  justify-content: center;
+}
+
+.db-hero-wrapper .species-hero-banner .container {
+  min-height: 0;
+}
+
+.db-hero-wrapper .species-hero-banner p:last-child {
+  margin-bottom: 0;
+}
+
+.db-workspace {
+  max-width: 1050px;
+  margin: 0 auto 60px auto;
+  padding: 0 20px;
+}
+
+.db-link-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
 .db-link-card {
-    box-sizing: border-box;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 5px 20px 5px 5px;
-    margin-bottom: 18px;
-    background: #f5f5f5;
+  display: flex;
+  align-items: stretch;
+  gap: 26px;
+  background: #ffffff;
+  border: 1px solid #e2e6ec;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.db-link-title {
-    margin: 0 0 15px 0;
-}
-
-.db-link-title a {
-    font-size: 25px;
-    text-decoration: none;
-    color: #3f5596;
-}
-
-.db-link-title a:hover {
-    text-decoration: underline;
-}
-
-.db-link-body {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
+.db-link-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
 }
 
 .db-link-image {
-    flex: 0 0 140px;
+  flex: 0 0 280px;
+  width: 280px;
+  min-height: 185px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f4f6f9;
+  border: 1px solid #eef1f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-link-image a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 
 .db-link-image img {
-    width: 140px;
-    height: auto;
-    display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Keep logo/chart thumbnails (like MICA & RadIUS) crisp without awkward cropping */
+.db-link-card:nth-child(2) .db-link-image img,
+.db-link-card:nth-child(3) .db-link-image img {
+  object-fit: contain;
+  padding: 12px;
+  background-color: #ffffff;
 }
 
 .db-link-content {
-    flex: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
 }
 
-/*** Start page hero slideshow & bottom horizontal tiles ***/
-/* Break out of Bootstrap's fixed .container width on the start tab */
+.db-link-badge {
+  align-self: flex-start;
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #356196;
+  background-color: #eef3fa;
+  border: 1px solid #d4e1f2;
+  border-radius: 20px;
+  padding: 3px 11px;
+  margin-bottom: 8px;
+}
+
+.db-link-title {
+  margin: 0 0 8px 0;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+}
+
+.db-link-title a {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-decoration: none;
+  color: #356196 !important;
+}
+
+.db-link-title a:hover {
+  color: #264870 !important;
+  text-decoration: underline;
+}
+
+.db-link-desc {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #595959;
+  margin: 0 0 16px 0;
+}
+
+.db-link-actions {
+  margin-top: auto;
+}
+
+.db-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #356196;
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.db-cta-btn i {
+  color: #ffffff !important;
+  font-size: 12.5px;
+}
+
+.db-cta-btn:hover,
+.db-cta-btn:focus {
+  background-color: #264870;
+  color: #ffffff !important;
+}
+
+/* FAQ Page (Curved Banner + Sticky Category Filter + Clean Accordion Cards) */
+.faq-hero-wrapper .species-hero-banner {
+  background: linear-gradient(rgba(20, 32, 24, 0.45), rgba(20, 32, 24, 0.58)),
+              url("banner_faq.jpg") center center / cover no-repeat;
+  min-height: 220px;
+  padding: 55px 0 65px 0;
+  justify-content: center;
+}
+
+.faq-hero-wrapper .species-hero-banner .container {
+  min-height: 0;
+}
+
+.faq-hero-wrapper .species-hero-banner p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-workspace {
+  max-width: 1120px;
+  margin: 0 auto 60px auto;
+  padding: 0 20px;
+}
+
+.faq-workspace-flex {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.faq-sidebar-wrapper {
+  flex: 0 0 260px;
+  width: 260px;
+  margin-top: 52px; /* Increase this number to move sidebar on faq page further down */
+  position: -webkit-sticky;
+  position: sticky;
+  top: 72px;
+  z-index: 5;
+}
+
+.faq-sidebar-card {
+  background: #ffffff;
+  border: 1px solid #e2e6ec;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.faq-sidebar-title {
+  margin: 0 0 12px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef1f5;
+  font-size: 16px !important;
+  font-weight: 700;
+  color: #356196;
+}
+
+.faq-category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.faq-cat-btn {
+  width: 100%;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  color: #595959;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-cat-btn:hover {
+  background-color: #f0f4f9;
+  color: #356196;
+}
+
+.faq-cat-btn.active {
+  background-color: #356196;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.faq-main-content {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.faq-category-group {
+  margin-bottom: 28px;
+}
+
+.faq-category-heading {
+  margin: 0 0 12px 4px;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #356196 !important;
+}
+
+.faq-accordion-item {
+  background: #ffffff;
+  border: 1px solid #e2e6ec;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-accordion-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.faq-accordion-item[open] {
+  border-color: #bfd0e6;
+}
+
+.faq-accordion-question {
+  list-style: none;
+  padding: 16px 22px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #356196;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.faq-accordion-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion-question:hover {
+  background-color: #f8fafd;
+}
+
+.faq-accordion-question::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: #356196;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-accordion-item[open] .faq-accordion-question::after {
+  content: "−";
+}
+
+.faq-accordion-answer {
+  padding: 14px 22px 18px 22px;
+  border-top: 1px solid #eef1f5;
+  background-color: #fbfcfe;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #595959;
+}
+
+.faq-accordion-answer p:last-child {
+  margin-bottom: 0;
+}
+
+/* Legacy Radio Tiles */
+.noButton input[type='radio'] {
+  visibility: hidden;
+}
+
+.noButton .radio-inline {
+  float: left;
+  margin: 0 10px 10px 0;
+  padding-left: 0;
+}
+
+.radio-inline input:checked ~ span div {
+  background-image: url("blue-white-pattern.jpg");
+  background-size: 260px 80px;
+}
+
+.radio-inline:hover {
+  box-shadow: 10px 5px 5px #888888;
+}
+
+.radio-tiles-title {
+  font-size: 20px;
+  font-weight: bold;
+  height: 60px;
+  color: #ffffff;
+  background-color: #c04384;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.radio-tiles-image > img {
+  aspect-ratio: 400 / 270;
+}
+
+.radio-tiles {
+  width: 30%;
+  margin: 5px 0 20px 5px !important;
+}
+
+.radio-tiles:hover {
+  box-shadow: 10px 5px 5px #888888;
+}
+
+.radio-tiles:hover > span > .radio-tiles-title {
+  background-color: #456394 !important;
+}
+
+/* ==========================================================================
+4. Start Page Hero Slideshow & Bottom Navigation Tiles
+   ========================================================================== */
+
 .tab-pane[data-value="start"] {
   width: 100vw;
   margin-left: calc(-50vw + 50%);
+  background-color: #ffffff;
 }
 
-/* Full-viewport hero container below the fixed navbar + language bar */
 .front-hero-wrapper {
-position: relative;
+  position: relative;
   width: 100%;
   height: min(calc(100vh - 115px), 52vw);
   min-height: 400px;
   max-height: 820px;
   overflow: hidden;
-  background: #1b2820 url("carousel_1.jpg") center center / cover no-repeat;
+  background-color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
 }
 
+.front-hero-wrapper.hero-carousel-ready {
+  opacity: 1;
+}
+
+.front-hero-wrapper #hero_carousel {
+  width: 100% !important;
+  height: 100% !important;
+}
 
 .front-hero-wrapper .slick-slider,
 .front-hero-wrapper .slick-list,
@@ -367,12 +666,13 @@ position: relative;
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
+  object-position: center center;
+  display: block;
   transform: scale(1);
   transition: transform 7.5s ease-out;
 }
 
-/* Subtle B-Cubed slow zoom on the active slide while fading */
-.front-hero-wrapper .slick-slide.slick-active img {
+.front-hero-wrapper.hero-carousel-ready .slick-slide.slick-active img {
   transform: scale(1.06);
 }
 
@@ -390,10 +690,8 @@ position: relative;
 .front-hero-wrapper .slick-dots li.slick-active button:before {
   color: #ffffff !important;
   opacity: 1;
-  
 }
 
-/* Dark gradient overlay so white welcome text stands out */
 .front-hero-overlay {
   position: absolute;
   inset: 0;
@@ -407,7 +705,6 @@ position: relative;
   pointer-events: none;
 }
 
-/* Foreground Flex column: centers welcome text and pins tiles to the bottom */
 .front-hero-content {
   position: absolute;
   inset: 0;
@@ -416,7 +713,7 @@ position: relative;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 30px 20px 160px 20px; /* Onderkant blijft exact op 160px staan */
+  padding: 30px 20px 160px 20px;
   pointer-events: none;
 }
 
@@ -446,11 +743,24 @@ position: relative;
   margin-bottom: 0;
 }
 
-/* Bottom horizontal row for your 4 transparent outline tiles */
+/* 4 Transparent Outline Tiles */
 .front-bottom-tiles {
   width: 90%;
   max-width: 1400px;
   pointer-events: auto;
+}
+
+/* Prevent Shiny's .recalculating fade from making the clicked white tile semi-transparent during tab switch */
+.front-bottom-tiles,
+.front-bottom-tiles .recalculating,
+.front-bottom-tiles .shiny-input-radiogroup,
+.front-bottom-tiles .radio-tiles,
+.front-bottom-tiles .radio-tiles:has(input:checked) {
+  opacity: 1 !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease,
+              border-color 0.25s ease !important;
 }
 
 .front-bottom-tiles .shiny-options-group {
@@ -462,7 +772,6 @@ position: relative;
   flex-wrap: nowrap;
 }
 
-/* Tegel in ruststand: transparant met dunne witte omlijning en twee woorden onder elkaar */
 .front-bottom-tiles .radio-tiles {
   flex: 1 1 0;
   width: auto !important;
@@ -482,7 +791,6 @@ position: relative;
   cursor: pointer;
 }
 
-/* Tekst in ruststand: iets hoger (min-height: 110px) en padding die twee regels afdwingt */
 .front-bottom-tiles .radio-tiles-title {
   font-size: clamp(15px, 1.25vw, 18.5px) !important;
   font-weight: bold;
@@ -500,10 +808,12 @@ position: relative;
   line-height: 1.35;
   transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
 }
-/* Hover, active & geselecteerde staat: tegel vergroot iets sterker (1.06) en wordt spierwit */
+
 .front-bottom-tiles .radio-tiles:hover,
 .front-bottom-tiles .radio-tiles:active,
 .front-bottom-tiles .radio-tiles:focus,
+.front-bottom-tiles .radio-tiles:has(input:checked),
+.front-bottom-tiles .radio-inline:has(input:checked) .radio-tiles,
 .front-bottom-tiles .radio-inline input:checked ~ span div,
 .front-bottom-tiles .radio-inline input:checked + span .radio-tiles {
   transform: translateY(-5px) scale(1.06);
@@ -514,12 +824,13 @@ position: relative;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
 }
 
-/* Hover, active & geselecteerde tekst: INBO-roze en een grotere zoom (1.10) */
 .front-bottom-tiles .radio-tiles:hover .radio-tiles-title,
 .front-bottom-tiles .radio-tiles:hover > span > .radio-tiles-title,
 .front-bottom-tiles .radio-tiles:active .radio-tiles-title,
 .front-bottom-tiles .radio-tiles:focus .radio-tiles-title,
 .front-bottom-tiles .radio-tiles:active > span > .radio-tiles-title,
+.front-bottom-tiles .radio-tiles:has(input:checked) .radio-tiles-title,
+.front-bottom-tiles .radio-inline:has(input:checked) .radio-tiles-title,
 .front-bottom-tiles .radio-inline input:checked ~ span .radio-tiles-title,
 .front-bottom-tiles .radio-inline input:checked + span .radio-tiles-title {
   color: #c04384 !important;
@@ -528,52 +839,29 @@ position: relative;
   text-shadow: none !important;
 }
 
-/* Verberg de oude foto-container voor de zekerheid */
 .front-bottom-tiles .radio-tiles-image {
   display: none !important;
 }
 
-/* 1. Zorg dat de content direct onder de vaste navbar van 50px begint */
-body {
-  padding-top: 50px;
-  background-color: #f6f7f9;
+/* Frontpage Fixed Bottom Partner Banner */
+.bottom-banner {
+  position: fixed;
+  background-color: white;
+  width: 100%;
+  bottom: 0;
+  padding: 0;
+  height: auto;
+  z-index: 100;
 }
 
-/* 2. Versienummer verder naar rechts + Deel link & talen links ervan */
-.navbar > .container {
-  position: relative;
-  width: 96%;
-  max-width: 1600px;
-}
-
-.top-right-controls {
-  float: right;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 50px;
-  margin-right: -15px; /* Duwt het versienummer wat verder naar rechts */
-  white-space: nowrap;
-}
-
-.top-right-controls #shareLink,
-.top-right-controls .lang-links {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
-  color: #595959;
-}
-
-.top-right-controls .version-wrapper {
-  margin-left: 14px; /* Extra ademruimte tussen EN-FR-NL en v1.3.1 */
+.bottom-banner > a > img {
+  margin: 5px;
 }
 
 /* ==========================================================================
-   Species Information Layout (Curved Banner + Compact Stacked Filter + Sidebar)
+5. Shared Curved Hero Banners & Pre-Render Layout Shift Prevention
    ========================================================================== */
 
-/* Full-bleed Curved Natural Woodland Hero Banner */
 .species-hero-wrapper {
   position: relative;
   width: 100vw;
@@ -581,19 +869,56 @@ body {
   margin-bottom: 25px;
 }
 
+/* Species Information Banner (Himalayan balsam) */
 .species-hero-banner {
   background: linear-gradient(rgba(20, 32, 24, 0.42), rgba(20, 32, 24, 0.55)),
               url("banner_species.jpg") center center / cover no-repeat;
   color: #ffffff;
   padding: 50px 0 105px 0;
+  min-height: 265px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   text-align: center;
   clip-path: ellipse(105% 100% at 50% 0%);
   -webkit-clip-path: ellipse(105% 100% at 50% 0%);
 }
 
+/* Checklist Indicators Banner (Japanese knotweed) */
+.checklist-hero-wrapper .species-hero-banner {
+  background: linear-gradient(rgba(20, 32, 24, 0.42), rgba(20, 32, 24, 0.55)),
+              url("banner_checklist.jpg") center center / cover no-repeat;
+  min-height: 235px;
+}
+
 .species-hero-banner .container {
   max-width: 960px;
+  min-height: 95px;
   padding: 0 24px;
+}
+
+.checklist-hero-wrapper .species-hero-banner .container {
+  min-height: 75px;
+}
+
+/* Prevent Shiny's default .recalculating opacity snap inside the hero banner */
+.species-hero-banner .recalculating {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+/* Slow, gentle fade-in once Shiny populates the welcome title and subtitle */
+@keyframes heroTextSlowFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.species-hero-banner .shiny-html-output:not(:empty) {
+  animation: heroTextSlowFade 1.4s ease-in-out forwards;
 }
 
 .species-hero-banner h1,
@@ -606,264 +931,28 @@ body {
 }
 
 .species-hero-banner p,
-.species-hero-banner a {
+.species-hero-banner a,
+#checklist-welcomeMain,
+#checklist-welcomeMain p,
+#checklist-welcomeMain span,
+#checklist-welcomeMain div {
   color: #f0f4f8 !important;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
 }
 
-.species-hero-banner a {
+.species-hero-banner a,
+#checklist-welcomeMain a {
+  color: #ffffff !important;
   text-decoration: underline;
 }
 
-/* Floating White Filter Card overlapping the curved banner */
-.species-filter-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 20px 24px 12px 24px;
-  max-width: 720px;
-  margin: -65px auto 0 auto;
-  position: relative;
-  z-index: 10;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.species-filter-card .checkbox {
-  margin-top: -6px;
-  margin-bottom: 12px;
-}
-
-/* Italic placeholder text inside the species selectize box */
-.species-filter-card .selectize-input input::placeholder {
-  font-style: italic;
-  color: #7a869a;
-}
-
-/* Show leaf icon + gentle visual cue inside the species search bar when empty */
-.species-filter-card .selectize-control.single .selectize-input:has(input:placeholder-shown) {
-  padding-left: 34px !important;
-  position: relative;
-  border-color: #356196 !important;
-  background-color: #f8fafd !important;
-  box-shadow: 0 0 0 3px rgba(53, 97, 150, 0.10);
-}
-
-.species-filter-card .selectize-control.single .selectize-input:has(input:placeholder-shown)::before {
-  content: "\f06c"; /* Font Awesome leaf icon */
-  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome";
-  font-weight: 900;
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #7a869a;
-  font-size: 14px;
-  pointer-events: none;
-}
-
-/* Soft, non-alarming hint style if all regions are removed */
-.species-filter-hint {
-  margin-top: 8px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background-color: #fff8e6;
-  border: 1px solid #f5d98e;
-  color: #7c5800;
-  font-size: 13.5px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.species-filter-hint i {
-  color: #c98a00;
-}
-
-/* Full-width workspace aligned with the banner picture so data is the hero */
-.species-workspace {
-  width: 100vw !important;
-  max-width: 100vw !important;
-  margin-left: calc(-50vw + 50%) !important;
-  padding-left: 24px !important;
-  padding-right: 24px !important;
-  box-sizing: border-box;
-}
-
-.species-workspace-flex {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 28px;
-  width: 100%;
-  margin-bottom: 60px;
-}
-
-/* Sticky Left Sidebar Card (stays aligned with the top of the right white card, no scrollbar) */
-.species-sidebar-wrapper {
-  flex: 0 0 330px;
-  width: 330px;
-  min-width: 280px;
-  margin-top: 41px;
-  position: -webkit-sticky;
-  position: sticky;
-  top: 70px;
-  z-index: 5;
-}
-
-/* Right Content Area: full width on the light canvas (no cramped outer border on the right edge) */
-.species-main-content {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 1100px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.species-main-content .container {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-/* Remove bottom divider line when no species is selected yet */
-.species-photo-header.species-photo-empty {
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-.species-photo-header.species-photo-empty .species-photo-placeholder {
-  height: 210px;
-  margin-bottom: 0;
-  color: #7a869a;
-  background: linear-gradient(135deg, #f4f6f9 0%, #eaeef4 100%);
-}
-
-/* Left Sidebar Species Profile Card */
-.species-profile-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e2e6ec;
-  margin-bottom: 20px;
-  width: 100%;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-/* Foto strak begrenzen binnen de kaart */
-.species-photo-header {
-  text-align: center;
-  margin-bottom: 12px;
-  border-bottom: 2px solid #f0f2f5;
-  padding-bottom: 10px;
-  width: 100%;
-}
-
-.species-photo-frame {
-  width: 100%;
-  height: 210px;
-  max-height: 210px;
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: #eef1f5;
-  margin-bottom: 6px;
-}
-
-.species-photo-frame img {
-  width: 100% !important;
-  height: 210px !important;
-  max-width: 100% !important;
-  object-fit: cover;
-  display: block;
-}
-
-.species-photo-credit {
-  font-size: 11px;
-  color: #7a869a;
-  text-align: right;
-}
-
-.species-photo-placeholder {
-  width: 100%;
-  height: 120px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
-  color: #356196;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.species-card-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #356196;
-  margin: 8px 0 0 0;
-}
-
-/* Compact, readable GRIIS snapshot inside the 330px sidebar card */
-.species-griis-summary {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.species-griis-summary table thead,
-.species-griis-summary table tbody tr:first-child {
-  display: none !important;
-}
-
-.species-griis-summary .dataTables_scrollBody {
-  max-height: none !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.species-griis-summary table.dataTable,
-.species-griis-summary table {
-  width: 100% !important;
-  font-size: 12.5px !important;
-  border-collapse: collapse;
-}
-
-.species-griis-summary table td {
-  padding: 6px 4px !important;
-  border-bottom: 1px solid #f0f2f5 !important;
-  vertical-align: top;
-  line-height: 1.35;
-}
-
-.species-griis-summary table td:first-child {
-  font-weight: 600;
-  color: #4a5568;
-  white-space: nowrap !important;
-  padding-right: 10px !important;
-  width: 1%;
-}
-
-.species-griis-summary table td:last-child {
-  color: #1a202c;
-  white-space: normal !important;
-  word-break: normal !important;
-  overflow-wrap: break-word;
-}
-
 /* ==========================================================================
-   All Species Sub-Tabs: Option A (Sub-tabs above rounded white cards)
+6. Shared Content Cards, Sub-Tabs & Collapsible Methodology Toggles
    ========================================================================== */
 
-/* Sub-tab bar */
-#species_main_col > .tabbable > .nav-tabs {
+/* Sub-Tab Bar (Species & Checklist pages) */
+#species_main_col > .tabbable > .nav-tabs,
+#checklist_main_col > .tabbable > .nav-tabs {
   border-bottom: none;
   margin-bottom: 2px;
   padding-left: 12px;
@@ -872,6 +961,11 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+/*No white cards in sub tabs are shown when no data are available */
+#checklist_main_col.checklist-no-data > .tabbable > .tab-content {
+  display: none !important;
 }
 
 #species_main_col > .tabbable > .nav-tabs > li > a {
@@ -887,16 +981,32 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-#species_main_col > .tabbable > .nav-tabs > li > a:hover {
+#checklist_main_col > .tabbable > .nav-tabs > li > a {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 18px;
+  font-weight: 500;
+  font-size: 15px;
+  color: #595959;
+  background-color: transparent;
+  margin-right: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#species_main_col > .tabbable > .nav-tabs > li > a:hover,
+#checklist_main_col > .tabbable > .nav-tabs > li > a:hover {
   background-color: rgba(255, 255, 255, 0.7);
   color: #356196;
   border-bottom-color: #cbd5e1;
 }
 
-/* Active tab: crisp white pill/tab with INBO blue bottom underline */
 #species_main_col > .tabbable > .nav-tabs > li.active > a,
 #species_main_col > .tabbable > .nav-tabs > li.active > a:hover,
-#species_main_col > .tabbable > .nav-tabs > li.active > a:focus {
+#species_main_col > .tabbable > .nav-tabs > li.active > a:focus,
+#checklist_main_col > .tabbable > .nav-tabs > li.active > a,
+#checklist_main_col > .tabbable > .nav-tabs > li.active > a:hover,
+#checklist_main_col > .tabbable > .nav-tabs > li.active > a:focus {
   background-color: #ffffff;
   color: #356196;
   font-weight: 700;
@@ -905,7 +1015,6 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
-/* Disabled tabs remain subtle */
 #species_main_col > .tabbable > .nav-tabs > li.disabled > a,
 #species_main_col > .tabbable > .nav-tabs > li > a.disabled {
   color: #b0b8c4 !important;
@@ -913,8 +1022,8 @@ body {
   cursor: not-allowed;
 }
 
-/* Keep outer tab-content transparent so each section card stands out cleanly */
-#species_main_col > .tabbable > .tab-content {
+#species_main_col > .tabbable > .tab-content,
+#checklist_main_col > .tabbable > .tab-content {
   background: transparent;
   border: none;
   box-shadow: none;
@@ -923,7 +1032,7 @@ body {
   z-index: 1;
 }
 
-/* Individual white card for EVERY blue-titled section across ALL sub-tabs (all 4 corners 12px rounded) */
+/* Individual White Section Cards */
 .species-section-card {
   background: #ffffff;
   border-radius: 12px !important;
@@ -934,27 +1043,40 @@ body {
   box-sizing: border-box;
 }
 
+/* Collapse the 600px empty plot/spinner container when "No data available" is shown */
+.species-section-card:has(.no-data-message) .shiny-spinner-output-container,
+.species-section-card:has(.no-data-message) .plotly.html-widget {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+[id$="-plotMessage"]:has(.no-data-message) + .shiny-spinner-output-container,
+[id$="-plotMessage"]:has(.no-data-message) + .plotly.html-widget {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+#checklist_main_col .species-section-card:empty,
+#species_main_col .species-section-card:empty {
+  display: none !important;
+}
+
 .species-section-card h2,
 .species-section-card h3,
 .species-section-card h4,
 .species-section-card h2 *,
 .species-section-card h3 *,
-.species-section-card h4 * {
-  margin-top: 0;
-  margin-bottom: 10px;
-  color: #356196 !important;
-  font-size: 22px !important;
-  font-weight: 700 !important;
-  line-height: 1.3 !important;
-}
-
-/* Make actionLink titles inside section cards large, bold, blue, and free of black focus outlines */
-species-section-card h2 a,
+.species-section-card h4 *,
+.species-section-card h2 a,
 .species-section-card h3 a,
 .species-section-card h4 a,
 .species-section-card h2 a *,
 .species-section-card h3 a *,
 .species-section-card h4 a * {
+  margin-top: 0;
+  margin-bottom: 10px;
   color: #356196 !important;
   font-size: 22px !important;
   font-weight: 700 !important;
@@ -964,7 +1086,6 @@ species-section-card h2 a,
   box-shadow: none !important;
 }
 
-/* Show the green-yellow underline ONLY when the card is collapsed (or on hover) */
 .species-section-card:has([id$="Body"][style*="display: none"]) h2 a,
 .species-section-card:has([id$="Body"][style*="display: none"]) h3 a,
 .species-section-card:has([id$="Body"][style*="display: none"]) h4 a,
@@ -989,7 +1110,8 @@ species-section-card h2 a,
   outline: none !important;
   box-shadow: none !important;
 }
-/* Blue pill toggle button for collapsible Description */
+
+/* Blue Pill Toggle Button for Collapsible Methodology Descriptions */
 .indicator-methodology-details {
   margin: 10px 0 16px 0;
 }
@@ -1047,6 +1169,608 @@ species-section-card h2 a,
   margin-bottom: 0;
 }
 
+/* ==========================================================================
+7. Species Information Page (Floating Filter Card, Sticky Sidebar & GAM Grid)
+   ========================================================================== */
+
+.species-filter-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px 12px 24px;
+  max-width: 720px;
+  margin: -65px auto 0 auto;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.species-filter-card .checkbox {
+  margin-top: -6px;
+  margin-bottom: 12px;
+}
+
+.species-filter-card .selectize-input input::placeholder {
+  font-style: italic;
+  color: #7a869a;
+}
+
+.species-filter-card .selectize-control.single .selectize-input:has(input:placeholder-shown) {
+  padding-left: 34px !important;
+  position: relative;
+  border-color: #356196 !important;
+  background-color: #f8fafd !important;
+  box-shadow: 0 0 0 3px rgba(53, 97, 150, 0.10);
+}
+
+.species-filter-card .selectize-control.single .selectize-input:has(input:placeholder-shown)::before {
+  content: "\f06c";
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome";
+  font-weight: 900;
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7a869a;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.species-filter-hint {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #fff8e6;
+  border: 1px solid #f5d98e;
+  color: #7c5800;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.species-filter-hint i {
+  color: #c98a00;
+}
+
+/* Workspace Flex Layout */
+.species-workspace {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(-50vw + 50%) !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  box-sizing: border-box;
+}
+
+.species-workspace-flex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+.species-sidebar-wrapper {
+  flex: 0 0 330px;
+  width: 330px;
+  min-width: 280px;
+  margin-top: 41px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 70px;
+  z-index: 5;
+}
+
+.species-main-content {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 1100px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.species-main-content .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Combined GAM Card: Shared Filter Bar on Top, Two Square Plots Side-by-Side */
+.gam-combined-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+}
+
+/* Keep title pinned at the top when the card is collapsed */
+.gam-combined-card:has(.gam-col-left [data-display-if][style*="display: none"]) {
+  align-items: start;
+}
+
+.gam-combined-card .gam-col-left {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.gam-combined-card .gam-col-right {
+  grid-column: 2;
+  min-width: 0;
+}
+
+/* Hide duplicate title, description text, and filter box on the right GAM */
+.gam-combined-card .gam-col-right h2,
+.gam-combined-card .gam-col-right h3,
+.gam-combined-card .gam-col-right h4,
+.gam-combined-card .gam-col-right p,
+.gam-combined-card .gam-col-right ul,
+.gam-combined-card .gam-col-right ol,
+.gam-combined-card .gam-col-right .help-block,
+.gam-combined-card .gam-col-right .indicator-methodology-details,
+.gam-combined-card .gam-col-right .well {
+  display: none !important;
+}
+
+/* Make the shared heading, methodology box, and filter well span across both columns */
+@media (min-width: 992px) {
+  .gam-combined-card .gam-col-left h2,
+  .gam-combined-card .gam-col-left h3,
+  .gam-combined-card .gam-col-left h4,
+  .gam-combined-card .gam-col-left .indicator-methodology-details,
+  .gam-combined-card .gam-col-left .well {
+    width: calc(200% + 24px);
+    max-width: none;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+  }
+}
+
+/* Keep both GAM charts compact and square */
+.gam-combined-card .shiny-spinner-output-container,
+.gam-combined-card .plotly.html-widget {
+  width: 100% !important;
+  height: 430px !important;
+  min-height: 430px !important;
+}
+
+.gam-combined-card .js-plotly-plot,
+.gam-combined-card .plot-container,
+.gam-combined-card .svg-container {
+  width: 100% !important;
+  height: 430px !important;
+}
+
+/* Left Sidebar Profile Card (Photo + GRIIS) */
+.species-profile-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e6ec;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.species-photo-header {
+  text-align: center;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #f0f2f5;
+  padding-bottom: 10px;
+  width: 100%;
+}
+
+.species-photo-header.species-photo-empty {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.species-photo-frame {
+  width: 100%;
+  height: 210px;
+  max-height: 210px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #eef1f5;
+  margin-bottom: 6px;
+}
+
+.species-photo-frame img {
+  width: 100% !important;
+  height: 210px !important;
+  max-width: 100% !important;
+  object-fit: cover;
+  display: block;
+}
+
+.species-photo-credit {
+  font-size: 11px;
+  color: #7a869a;
+  text-align: right;
+}
+
+.species-photo-placeholder {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 100%);
+  color: #356196;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.species-photo-header.species-photo-empty .species-photo-placeholder {
+  height: 210px;
+  margin-bottom: 0;
+  color: #7a869a;
+  background: linear-gradient(135deg, #f4f6f9 0%, #eaeef4 100%);
+}
+
+.species-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #356196;
+  margin: 8px 0 0 0;
+}
+
+.species-griis-summary {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.species-griis-summary table thead,
+.species-griis-summary table tbody tr:first-child {
+  display: none !important;
+}
+
+.species-griis-summary .dataTables_scrollBody {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.species-griis-summary table.dataTable,
+.species-griis-summary table {
+  width: 100% !important;
+  font-size: 12.5px !important;
+  border-collapse: collapse;
+}
+
+.species-griis-summary table td {
+  padding: 6px 4px !important;
+  border-bottom: 1px solid #f0f2f5 !important;
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.species-griis-summary table td:first-child {
+  font-weight: 600;
+  color: #4a5568;
+  white-space: nowrap !important;
+  padding-right: 10px !important;
+  width: 1%;
+}
+
+.species-griis-summary table td:last-child {
+  color: #1a202c;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+8. Checklist Indicators Page (Filter Card, KPI Strip & Plotly Constraints)
+   ========================================================================== */
+
+.checklist-filter-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 22px 26px 14px 26px;
+  max-width: 1120px;
+  margin: -65px auto 0 auto;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.checklist-filter-card .checkbox {
+  margin-top: -4px;
+  margin-bottom: 14px;
+}
+
+.checklist-filter-card .selectize-input {
+  border-radius: 6px;
+  border-color: #d8dee6;
+  min-height: 38px;
+  padding: 6px 12px;
+}
+
+.checklist-filter-card .selectize-input input::placeholder {
+  color: #334155;
+  font-weight: 500;
+}
+
+.checklist-more-toggle {
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.checklist-more-toggle a {
+  color: #356196 !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.checklist-more-toggle a:hover {
+  text-decoration: underline !important;
+}
+
+.checklist-extra-filters {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eef1f5;
+}
+
+/* 4-Card Live KPI Summary Strip */
+.checklist-kpi-container {
+  max-width: 1150px;
+  min-height: 118px;
+  margin: 4px auto 26px auto;
+}
+
+.checklist-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.checklist-kpi-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e6ec;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checklist-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.checklist-kpi-value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #356196 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 6px;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.checklist-kpi-value-sm {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+}
+
+.checklist-kpi-label {
+  font-size: 16px !important;
+  font-weight: 500;
+  color: #595959;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.checklist-kpi-empty {
+  background: #fff8e6;
+  border: 1px solid #f5d98e;
+  color: #7c5800;
+  border-radius: 8px;
+  padding: 12px 18px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* Checklist Workspace & Nested Widget Constraints */
+.checklist-workspace {
+  width: 96% !important;
+  max-width: 1620px !important;
+  margin-bottom: 60px;
+}
+
+#checklist_main_col .species-section-card {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#checklist_main_col .species-section-card .container,
+#checklist_main_col .species-section-card .container-fluid {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+#checklist_main_col .species-section-card .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+#checklist_main_col .species-section-card .indicator-methodology-details,
+#checklist_main_col .species-section-card .indicator-methodology-body {
+  max-width: 100% !important;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+#checklist_main_col .species-section-card .plotly,
+#checklist_main_col .species-section-card .html-widget,
+#checklist_main_col .species-section-card .js-plotly-plot,
+#checklist_main_col .species-section-card .plot-container,
+#checklist_main_col .species-section-card .svg-container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Checklist Table Top Links & Spacing */
+.checklist-table-controls {
+  margin-top: 6px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist-table-controls a.action-button,
+.checklist-table-controls a.action-button span {
+  font-size: 16px !important;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.checklist-table-container {
+  margin-top: 8px;
+}
+
+/* Add a dotted border to the Checklist table on the right of the second column */
+table.dataTable thead th.dtfc-fixed-left:nth-child(2), table.dataTable tbody td.dtfc-fixed-left:nth-child(2), .DTFC_LeftWrapper table.dataTable thead th:nth-child(2), .DTFC_LeftWrapper table.dataTable tbody td:nth-child(2) { border-right: 1px dotted #cbd5e1 !important; }
+
+/* Keep DataTables comfortably inside the white card with aligned headers & smooth scroll */
+#checklist_main_col .dataTables_wrapper {
+  width: 100%;
+  padding-left: 4px;
+  padding-right: 4px;
+  box-sizing: border-box;
+}
+
+#checklist_main_col .dataTables_length,
+#checklist_main_col .dataTables_filter {
+  margin-bottom: 16px;
+}
+
+#checklist_main_col .dataTables_scroll {
+  margin-bottom: 12px;
+}
+
+#checklist_main_col .dataTables_scrollHeadInner,
+#checklist_main_col .dataTables_scrollHeadInner table.dataTable,
+#checklist_main_col .dataTables_scrollBody table.dataTable {
+  min-width: 100%;
+  margin-bottom: 0 !important;
+  box-sizing: border-box;
+}
+
+#checklist_main_col table.dataTable th,
+#checklist_main_col table.dataTable td {
+  padding: 10px 12px !important;
+  font-size: 16px;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+#checklist_main_col table.dataTable td.first-obs-col {
+  white-space: nowrap !important;
+}
+
+#checklist_main_col table.dataTable th:last-child,
+#checklist_main_col table.dataTable td:last-child {
+  padding-right: 16px !important;
+  white-space: nowrap;
+}
+
+/* Compact Pathway Category & Expandable Subcategory Toggle in Checklist Table */
+.pathway-cell-summary {
+  font-weight: 600;
+  font-size: 16px;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.pathway-cell-details {
+  margin-top: 6px;
+}
+
+.pathway-cell-details summary {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #356196;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.pathway-cell-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.pathway-cell-details summary::before {
+  content: "+ ";
+}
+
+.pathway-cell-details[open] summary::before {
+  content: "− ";
+}
+
+.pathway-cell-full,
+.pathway-cell-full strong {
+  margin-top: 6px;
+  padding: 8px 10px;
+  background-color: #f8fafd;
+  border-left: 3px solid #356196;
+  border-radius: 0 6px 6px 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #334155;
+  width: 100%;
+  min-width: 220px;
+  box-sizing: border-box;
+}
+
+/* Remove extra box padding/border from <strong> inside .pathway-cell-full */
+.pathway-cell-full strong {
+  margin-top: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+/* ==========================================================================
+9. Responsive Breakpoints
+   ========================================================================== */
+
 @media (max-width: 1440px) {
   .front-hero-wrapper {
     height: calc(100vh - 120px);
@@ -1054,17 +1778,60 @@ species-section-card h2 a,
   }
 }
 
-@media (max-width: 991px) { 
+@media (max-width: 991px) {
   .species-workspace-flex {
     flex-direction: column;
   }
+
   .species-sidebar-wrapper {
     position: static;
     width: 100%;
     max-width: 100%;
     margin-top: 0;
   }
+
   .species-main-content {
     width: 100%;
+  }
+
+  .gam-combined-card {
+    grid-template-columns: 1fr;
+  }
+
+  .gam-combined-card .gam-col-left,
+  .gam-combined-card .gam-col-right {
+    grid-column: 1;
+  }
+
+  .checklist-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .db-link-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .db-link-image {
+    flex: none;
+    width: 100%;
+    height: 190px;
+  }
+
+  .faq-workspace-flex {
+    flex-direction: column;
+  }
+
+  .faq-sidebar-wrapper {
+    position: static;
+    width: 100%;
+  }
+}
+
+@media (max-width: 575px) {
+  .checklist-kpi-grid {
+    grid-template-columns: 1fr;
   }
 }
