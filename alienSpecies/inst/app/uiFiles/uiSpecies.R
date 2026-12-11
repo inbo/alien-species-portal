@@ -5,6 +5,7 @@
 
 tagList(
   
+  
   # 1. Curved Woodland Hero Banner + Floating Filter Card
   tags$div(class = "species-hero-wrapper",
            tags$div(class = "species-hero-banner",
@@ -156,7 +157,9 @@ tagList(
                                            tabsetPanel(id = "species_more",
                                                        tabPanel(titleModuleUI(id = "species_habitats"), value = "species_habitats"),
                                                        tabPanel(titleModuleUI(id = "species_links"), value = "species_links",
+
                                                                 tags$div(class = "species-section-card species-static-html-card",
+
                                                                          htmlSectionUI("links")
                                                                 )
                                                        ),
@@ -174,11 +177,9 @@ tagList(
                       tags$script(HTML('
   (function() {
     function getToggleLabel() {
-      var activeLang = document.querySelector("#translate_nl.active, #translate_fr.active, #translate_en.active");
-      var id = activeLang ? activeLang.id : "";
-      if (id === "translate_nl") return "Meer informatie";
-      if (id === "translate_fr") return "Plus d\x27informations";
-      return "More information";
+      var el = document.getElementById("more_info_label");
+      var txt = el ? el.textContent.trim() : "";
+      return txt || "More information";
     }
 
     function updateAllLabels() {
@@ -195,6 +196,7 @@ tagList(
       // 1. Split multiple blue headings inside a single module into separate white cards
       //    (skip static HTML documents like links / risk assessment / management so Shiny replaces them cleanly)
       container.querySelectorAll(".species-section-card:not(.species-static-html-card)").forEach(function(card) {
+
         var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
           if (
             h.classList.contains("shiny-output-error-validation") ||
@@ -222,6 +224,7 @@ tagList(
       // 2. Tuck ALL description text under each blue heading into a clickable toggle box
       //    (skip static HTML documents so prose/links stay directly readable)
       container.querySelectorAll(".species-section-card:not(.species-static-html-card)").forEach(function(card) {
+
         var heading = card.querySelector("h2, h3, h4");
         if (!heading) return;
 
@@ -286,14 +289,17 @@ tagList(
       observer.observe(mainCol, { childList: true, subtree: true });
     }
 
-    $(document).on("click", "#translate_en, #translate_fr, #translate_nl", function() {
-      setTimeout(updateAllLabels, 100);
-      setTimeout(collapseTextOnly, 300);
-    });
-
-    $(document).on("shiny:value shown.bs.tab", function() {
+    $(document).on("shiny:value", function(event) {
+      if (event.name === "more_info_label") {
+        setTimeout(updateAllLabels, 0);
+      }
       setTimeout(collapseTextOnly, 100);
     });
+
+    $(document).on("shown.bs.tab", function() {
+      setTimeout(collapseTextOnly, 100);
+    });
+
     setTimeout(collapseTextOnly, 350);
   })();
 '))
@@ -302,4 +308,5 @@ tagList(
            
            footerSectionUI(id = "species", showReport = TRUE)
   )
+  
 )
