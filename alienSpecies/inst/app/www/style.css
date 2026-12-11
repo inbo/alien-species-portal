@@ -1153,7 +1153,7 @@ a.shiny-download-link:focus,
 }
 
 /* ==========================================================================
-7. Species Information Page (Floating Filter Card + Sticky Sidebar)
+7. Species Information Page (Floating Filter Card, Sticky Sidebar & GAM Grid)
    ========================================================================== */
 
 .species-filter-card {
@@ -1264,6 +1264,73 @@ a.shiny-download-link:focus,
   margin-right: 0 !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
+}
+
+/* Combined GAM Card: Shared Filter Bar on Top, Two Square Plots Side-by-Side */
+.gam-combined-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+}
+
+/* Keep title pinned at the top when the card is collapsed */
+.gam-combined-card:has(.gam-col-left [data-display-if][style*="display: none"]) {
+  align-items: start;
+}
+
+.gam-combined-card .gam-col-left {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.gam-combined-card .gam-col-right {
+  grid-column: 2;
+  min-width: 0;
+}
+
+
+/* Hide duplicate title, description text, and filter box on the right GAM */
+.gam-combined-card .gam-col-right h2,
+.gam-combined-card .gam-col-right h3,
+.gam-combined-card .gam-col-right h4,
+.gam-combined-card .gam-col-right p,
+.gam-combined-card .gam-col-right ul,
+.gam-combined-card .gam-col-right ol,
+.gam-combined-card .gam-col-right .help-block,
+.gam-combined-card .gam-col-right .indicator-methodology-details,
+.gam-combined-card .gam-col-right .well {
+  display: none !important;
+}
+
+/* Make the shared heading, methodology box, and filter well span across both columns */
+@media (min-width: 992px) {
+  .gam-combined-card .gam-col-left h2,
+  .gam-combined-card .gam-col-left h3,
+  .gam-combined-card .gam-col-left h4,
+  .gam-combined-card .gam-col-left .indicator-methodology-details,
+  .gam-combined-card .gam-col-left .well {
+    width: calc(200% + 24px);
+    max-width: none;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+  }
+}
+
+/* Keep both GAM charts compact and square */
+.gam-combined-card .shiny-spinner-output-container,
+.gam-combined-card .plotly.html-widget {
+  width: 100% !important;
+  height: 430px !important;
+  min-height: 430px !important;
+}
+
+.gam-combined-card .js-plotly-plot,
+.gam-combined-card .plot-container,
+.gam-combined-card .svg-container {
+  width: 100% !important;
+  height: 430px !important;
 }
 
 /* Left Sidebar Profile Card (Photo + GRIIS) */
@@ -1683,6 +1750,7 @@ table.dataTable thead th.dtfc-fixed-left:nth-child(2), table.dataTable tbody td.
   border: none;
   border-radius: 0;
 }
+
 /* ==========================================================================
 9. Responsive Breakpoints
    ========================================================================== */
@@ -1708,6 +1776,15 @@ table.dataTable thead th.dtfc-fixed-left:nth-child(2), table.dataTable tbody td.
 
   .species-main-content {
     width: 100%;
+  }
+
+  .gam-combined-card {
+    grid-template-columns: 1fr;
+  }
+
+  .gam-combined-card .gam-col-left,
+  .gam-combined-card .gam-col-right {
+    grid-column: 1;
   }
 
   .checklist-kpi-grid {

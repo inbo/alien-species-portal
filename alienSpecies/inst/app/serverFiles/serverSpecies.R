@@ -490,6 +490,23 @@ dashReport <- plotTriasServer(id = "indicators_gamOccupancy",
                               triggerReport = species_createReport
 )
 
+# Sync shared GAM filter checkboxes (rendered once on observations, mirrored to occupancy)
+observeEvent(input[["indicators_gamObservations-correctBias"]], {
+  updateCheckboxInput(
+    session = session,
+    inputId = "indicators_gamOccupancy-correctBias",
+    value = isTRUE(input[["indicators_gamObservations-correctBias"]])
+  )
+}, ignoreInit = TRUE)
+
+observeEvent(input[["indicators_gamObservations-protectAreas"]], {
+  updateCheckboxInput(
+    session = session,
+    inputId = "indicators_gamOccupancy-protectAreas",
+    value = isTRUE(input[["indicators_gamObservations-protectAreas"]])
+  )
+}, ignoreInit = TRUE)
+
 
 ## Invasion history
 dashReport <- mapRegionsServer(id = "indicators_facet",

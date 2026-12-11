@@ -249,12 +249,12 @@ plotModuleServer <- function(id, plotFunction, data,
       })
       
       finalPlot <- reactive({
-          
-          req(resultFct())
-          
-          resultFct()$plot
         
-        })
+        req(resultFct())
+        
+        resultFct()$plot
+        
+      })
       
       
       output$plot <- renderPlotly({
