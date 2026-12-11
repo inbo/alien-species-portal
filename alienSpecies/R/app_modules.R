@@ -220,21 +220,33 @@ plotModuleServer <- function(id, plotFunction, data,
       })
       
       resultFct <- reactive({
-          
-          req(argList())
-          
-          toReturn <- tryCatch({
-              do.call(plotFunction, args = argList())
-            },
-            error = function(err)
-              validate(need(FALSE, err$message))
-          )		
-          
-          validate(need(!is.null(toReturn), "Niet beschikbaar"))
-          
-          return(toReturn)          
-          
-        })
+        
+        req(argList())
+        
+        toReturn <- tryCatch({
+          do.call(plotFunction, args = argList())
+        },
+        error = function(err) {
+          output$plotMessage <- renderUI(tags$div(class = "no-data-message", translate("noData")$title))
+          validate(need(FALSE, err$message))
+        }
+        )
+        
+        hasPlot <- !is.null(toReturn) && (
+          identical(outputType, "table") || !is.null(toReturn$plot)
+        )
+        
+        if (!hasPlot) {
+          output$plotMessage <- renderUI(tags$div(class = "no-data-message", translate("noData")$title))
+        } else {
+          output$plotMessage <- renderUI(NULL)
+        }
+        
+        validate(need(hasPlot, translate("noData")$title))
+        
+        return(toReturn)
+        
+      })
       
       finalPlot <- reactive({
           
