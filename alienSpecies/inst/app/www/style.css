@@ -1026,6 +1026,21 @@ a.shiny-download-link:focus,
   box-sizing: border-box;
 }
 
+/* Collapse the 600px empty plot/spinner container when "No data available" is shown */
+.species-section-card:has(.no-data-message) .shiny-spinner-output-container,
+.species-section-card:has(.no-data-message) .plotly.html-widget {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+[id$="-plotMessage"]:has(.no-data-message) + .shiny-spinner-output-container,
+[id$="-plotMessage"]:has(.no-data-message) + .plotly.html-widget {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
 #checklist_main_col .species-section-card:empty,
 #species_main_col .species-section-card:empty {
   display: none !important;
