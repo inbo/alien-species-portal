@@ -5,6 +5,7 @@
 
 tagList(
   
+  
   # 1. Curved Woodland Hero Banner + Floating Filter Card
   tags$div(class = "species-hero-wrapper",
            tags$div(class = "species-hero-banner",
@@ -158,7 +159,9 @@ tagList(
                                            tabsetPanel(id = "species_more",
                                                        tabPanel(titleModuleUI(id = "species_habitats"), value = "species_habitats"),
                                                        tabPanel(titleModuleUI(id = "species_links"), value = "species_links",
+
                                                                 tags$div(class = "species-section-card species-static-html-card",
+
                                                                          htmlSectionUI("links")
                                                                 )
                                                        ),
@@ -176,11 +179,9 @@ tagList(
                       tags$script(HTML('
   (function() {
     function getToggleLabel() {
-      var activeLang = document.querySelector("#translate_nl.active, #translate_fr.active, #translate_en.active");
-      var id = activeLang ? activeLang.id : "";
-      if (id === "translate_nl") return "Meer informatie";
-      if (id === "translate_fr") return "Plus d\x27informations";
-      return "More information";
+      var el = document.getElementById("more_info_label");
+      var txt = el ? el.textContent.trim() : "";
+      return txt || "More information";
     }
 
     function updateAllLabels() {
@@ -195,8 +196,10 @@ tagList(
       if (!container) return;
 
       // 1. Split multiple blue headings inside a single module into separate white cards
+
       //    (skip static HTML documents and combined side-by-side cards so they stay intact)
       container.querySelectorAll(".species-section-card:not(.species-static-html-card):not(.gam-combined-card)").forEach(function(card) {
+
         var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
           if (
             h.classList.contains("shiny-output-error-validation") ||
@@ -229,6 +232,7 @@ tagList(
           : card;
 
         var heading = scope.querySelector("h2, h3, h4");
+
         if (!heading) return;
 
         var firstWidget = scope.querySelector(".well, .shiny-input-container, .shiny-plot-output, .plotly, .leaflet, .datatables, table");
@@ -292,6 +296,7 @@ tagList(
       observer.observe(mainCol, { childList: true, subtree: true });
     }
 
+
     // Keep both GAM conditionalPanels collapsed/expanded in sync when clicking the shared title
     $(document).on("click", "#indicators_gamObservations-linkPlotTrias", function() {
       var rightLink = document.getElementById("indicators_gamOccupancy-linkPlotTrias");
@@ -306,8 +311,14 @@ tagList(
     });
 
     $(document).on("shiny:value shown.bs.tab", function() {
+
       setTimeout(collapseTextOnly, 100);
     });
+
+    $(document).on("shown.bs.tab", function() {
+      setTimeout(collapseTextOnly, 100);
+    });
+
     setTimeout(collapseTextOnly, 350);
   })();
 '))
@@ -316,4 +327,5 @@ tagList(
            
            footerSectionUI(id = "species", showReport = TRUE)
   )
+  
 )
