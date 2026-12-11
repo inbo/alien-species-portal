@@ -750,6 +750,19 @@ a.shiny-download-link:focus,
   pointer-events: auto;
 }
 
+/* Prevent Shiny's .recalculating fade from making the clicked white tile semi-transparent during tab switch */
+.front-bottom-tiles,
+.front-bottom-tiles .recalculating,
+.front-bottom-tiles .shiny-input-radiogroup,
+.front-bottom-tiles .radio-tiles,
+.front-bottom-tiles .radio-tiles:has(input:checked) {
+  opacity: 1 !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease,
+              border-color 0.25s ease !important;
+}
+
 .front-bottom-tiles .shiny-options-group {
   display: flex;
   flex-direction: row;
@@ -799,6 +812,8 @@ a.shiny-download-link:focus,
 .front-bottom-tiles .radio-tiles:hover,
 .front-bottom-tiles .radio-tiles:active,
 .front-bottom-tiles .radio-tiles:focus,
+.front-bottom-tiles .radio-tiles:has(input:checked),
+.front-bottom-tiles .radio-inline:has(input:checked) .radio-tiles,
 .front-bottom-tiles .radio-inline input:checked ~ span div,
 .front-bottom-tiles .radio-inline input:checked + span .radio-tiles {
   transform: translateY(-5px) scale(1.06);
@@ -814,6 +829,8 @@ a.shiny-download-link:focus,
 .front-bottom-tiles .radio-tiles:active .radio-tiles-title,
 .front-bottom-tiles .radio-tiles:focus .radio-tiles-title,
 .front-bottom-tiles .radio-tiles:active > span > .radio-tiles-title,
+.front-bottom-tiles .radio-tiles:has(input:checked) .radio-tiles-title,
+.front-bottom-tiles .radio-inline:has(input:checked) .radio-tiles-title,
 .front-bottom-tiles .radio-inline input:checked ~ span .radio-tiles-title,
 .front-bottom-tiles .radio-inline input:checked + span .radio-tiles-title {
   color: #c04384 !important;
@@ -1288,7 +1305,6 @@ a.shiny-download-link:focus,
   grid-column: 2;
   min-width: 0;
 }
-
 
 /* Hide duplicate title, description text, and filter box on the right GAM */
 .gam-combined-card .gam-col-right h2,
