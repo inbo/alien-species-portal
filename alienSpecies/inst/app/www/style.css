@@ -1043,19 +1043,17 @@ a.shiny-download-link:focus,
   box-sizing: border-box;
 }
 
-/* Collapse empty plot/spinner container when "No data available" is shown (never hide Leaflet maps) */
-.species-section-card:has(.no-data-message) .shiny-spinner-output-container:not(:has(.leaflet)),
-.species-section-card:has(.no-data-message) .plotly.html-widget {
-  display: none !important;
+/* Visually collapse empty plot/spinner container when "No data available" is shown (keep visible to Shiny so it re-renders on valid species) */
+.species-section-card:has(.no-data-message:not(:empty)) .shiny-spinner-output-container:not(:has(.leaflet)):not(:has(.js-plotly-plot)),
+.species-section-card:has(.no-data-message:not(:empty)) .plotly.html-widget:not(:has(.js-plotly-plot)),
+[id$="-plotMessage"]:has(.no-data-message:not(:empty)) + .shiny-spinner-output-container:not(:has(.leaflet)):not(:has(.js-plotly-plot)),
+[id$="-plotMessage"]:has(.no-data-message:not(:empty)) + .plotly.html-widget:not(:has(.js-plotly-plot)) {
   height: 0 !important;
   min-height: 0 !important;
-}
-
-[id$="-plotMessage"]:has(.no-data-message) + .shiny-spinner-output-container:not(:has(.leaflet)),
-[id$="-plotMessage"]:has(.no-data-message) + .plotly.html-widget {
-  display: none !important;
-  height: 0 !important;
-  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 #checklist_main_col .species-section-card:empty,
@@ -1347,6 +1345,17 @@ a.shiny-download-link:focus,
 .gam-combined-card .svg-container {
   width: 100% !important;
   height: 430px !important;
+}
+
+/* Collapse GAM chart height ONLY when "No data available" is shown and no plot is rendered */
+.gam-combined-card:has(.no-data-message:not(:empty)) .shiny-spinner-output-container:not(:has(.js-plotly-plot)),
+.gam-combined-card:has(.no-data-message:not(:empty)) .plotly.html-widget:not(:has(.js-plotly-plot)) {
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Left Sidebar Profile Card (Photo + GRIIS) */

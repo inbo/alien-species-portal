@@ -159,9 +159,9 @@ tagList(
                                            tabsetPanel(id = "species_more",
                                                        tabPanel(titleModuleUI(id = "species_habitats"), value = "species_habitats"),
                                                        tabPanel(titleModuleUI(id = "species_links"), value = "species_links",
-
+                                                                
                                                                 tags$div(class = "species-section-card species-static-html-card",
-
+                                                                         
                                                                          htmlSectionUI("links")
                                                                 )
                                                        ),
@@ -196,7 +196,6 @@ tagList(
       if (!container) return;
 
       // 1. Split multiple blue headings inside a single module into separate white cards
-
       //    (skip static HTML documents and combined side-by-side cards so they stay intact)
       container.querySelectorAll(".species-section-card:not(.species-static-html-card):not(.gam-combined-card)").forEach(function(card) {
 
@@ -235,13 +234,14 @@ tagList(
 
         if (!heading) return;
 
-        var firstWidget = scope.querySelector(".well, .shiny-input-container, .shiny-plot-output, .plotly, .leaflet, .datatables, table");
+        var firstWidget = scope.querySelector(".well, .shiny-input-container, .shiny-spinner-output-container, .shiny-plot-output, .plotly, .leaflet, .datatables, table, [id$=\x27-plotMessage\x27], [id$=\x27-spacePlotMessage\x27]");
 
         // Find any text-only elements (p, ul, ol, .help-block, or leaf div/span) between heading and firstWidget
         var candidates = Array.from(scope.querySelectorAll("p, ul, ol, .help-block, div, span")).filter(function(el) {
-          if (el.closest(".well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly, h2, h3, h4")) return false;
+          if (el.closest(".well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly, h2, h3, h4, [id$=\x27-plotMessage\x27], [id$=\x27-spacePlotMessage\x27], .no-data-message")) return false;
+          if (el.classList.contains("no-data-message") || (el.id && (el.id.endsWith("-plotMessage") || el.id.endsWith("-spacePlotMessage")))) return false;
           if (el.contains(heading) || (firstWidget && el.contains(firstWidget))) return false;
-          if (el.querySelector("input, select, button, .well, .plotly, .leaflet, .shiny-plot-output, .shiny-image-output, table, img, svg, h2, h3, h4")) return false;
+          if (el.querySelector("input, select, button, .well, .plotly, .leaflet, .shiny-plot-output, .shiny-image-output, .shiny-spinner-output-container, table, img, svg, h2, h3, h4, .no-data-message, [id$=\x27-plotMessage\x27], [id$=\x27-spacePlotMessage\x27]")) return false;
           if (!el.textContent || el.textContent.trim().length === 0) return false;
           var afterHeading = Boolean(heading.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
           var beforeWidget = !firstWidget || Boolean(el.compareDocumentPosition(firstWidget) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -311,11 +311,6 @@ tagList(
     });
 
     $(document).on("shiny:value shown.bs.tab", function() {
-
-      setTimeout(collapseTextOnly, 100);
-    });
-
-    $(document).on("shown.bs.tab", function() {
       setTimeout(collapseTextOnly, 100);
     });
 
