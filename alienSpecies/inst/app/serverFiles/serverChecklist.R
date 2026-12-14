@@ -386,13 +386,13 @@ results$exoten_data <- reactive({
 output$checklist_kpi_cards <- renderUI({
   
   subData <- results$exoten_data()
-  lang <- results$language
+  results$language
   
-  # Localized labels for the 4 KPI cards
-  lbl_total <- switch(lang, "nl" = "Totaal taxa", "fr" = "Total des taxons", "Total taxa")
-  lbl_est   <- switch(lang, "nl" = "Gevestigd", "fr" = "Établis", "Established")
-  lbl_pw    <- switch(lang, "nl" = "Belangrijkste introductieweg", "fr" = "Voie principale", "Top pathway")
-  lbl_orig  <- switch(lang, "nl" = "Belangrijkste herkomst", "fr" = "Origine principale", "Top origin")
+  # Translated labels for the 4 KPI cards
+  lbl_total <- translate("kpi_total_taxa")$title
+  lbl_est   <- translate("kpi_established")$title
+  lbl_pw    <- translate("kpi_top_pathway")$title
+  lbl_orig  <- translate("kpi_top_origin")$title
   
   if (is.null(subData) || nrow(subData) == 0) {
     return(
@@ -415,7 +415,7 @@ output$checklist_kpi_cards <- renderUI({
     na.rm = TRUE
   )
   established_taxa <- format(n_est, big.mark = ",")
-
+  
   # Top pathway (excluding Unknown / NA) - count per unique taxon-pathway pair
   unk <- tolower(unknownValue())
   pw_dt <- unique(subData[, .(key, pathway_level1 = as.character(pathway_level1))])
