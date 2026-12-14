@@ -146,11 +146,9 @@ tagList(
            tags$script(HTML('
              (function() {
                function getToggleLabel() {
-                 var activeLang = document.querySelector("#translate_nl.active, #translate_fr.active, #translate_en.active");
-                 var id = activeLang ? activeLang.id : "";
-                 if (id === "translate_nl") return "Meer informatie";
-                 if (id === "translate_fr") return "Plus d\x27informations";
-                 return "More information";
+                 var el = document.getElementById("more_info_label");
+                 var txt = el ? el.textContent.trim() : "";
+                 return txt || "More information";
                }
 
                function updateAllLabels() {
@@ -213,7 +211,7 @@ tagList(
                    var headings = Array.from(card.querySelectorAll("h2, h3, h4")).filter(function(h) {
                      if (
                        h.classList.contains("shiny-output-error-validation") ||
-                       h.closest(".well, .modal, .panel, .shiny-output-error, .shiny-output-error-validation, [id$=\'-plotMessage\']")
+                       h.closest(".well, .modal, .panel, .shiny-output-error, .shiny-output-error-validation, [id$=\x27-plotMessage\x27]")
                      ) return false;
                      return true;
                    });
@@ -239,12 +237,13 @@ tagList(
                    var heading = card.querySelector("h2, h3, h4");
                    if (!heading) return;
 
-                   var firstWidget = card.querySelector(".well, .shiny-input-container, .shiny-plot-output, .plotly, .leaflet, .datatables, table");
+                   var firstWidget = card.querySelector(".well, .shiny-input-container, .shiny-spinner-output-container, .shiny-plot-output, .shiny-output-error, .shiny-output-error-validation, .plotly, .leaflet, .datatables, table, [id$=\x27-plotMessage\x27]");
 
                    var candidates = Array.from(card.querySelectorAll("p, ul, ol, .help-block, div, span")).filter(function(el) {
-                     if (el.closest(".well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly, h2, h3, h4")) return false;
+                     if (el.closest(".well, .indicator-methodology-details, .datatables, table, .leaflet, .plotly, h2, h3, h4, .shiny-output-error, .shiny-output-error-validation, [id$=\x27-plotMessage\x27], .no-data-message")) return false;
+                     if (el.classList.contains("no-data-message") || el.classList.contains("shiny-output-error") || el.classList.contains("shiny-output-error-validation") || (el.id && el.id.endsWith("-plotMessage"))) return false;
                      if (el.contains(heading) || (firstWidget && el.contains(firstWidget))) return false;
-                     if (el.querySelector("input, select, button, .well, .plotly, .leaflet, .shiny-plot-output, .shiny-image-output, table, img, svg, h2, h3, h4")) return false;
+                     if (el.querySelector("input, select, button, .well, .plotly, .leaflet, .shiny-plot-output, .shiny-image-output, .shiny-spinner-output-container, .shiny-output-error, .shiny-output-error-validation, table, img, svg, h2, h3, h4, .no-data-message, [id$=\x27-plotMessage\x27]")) return false;
                      if (!el.textContent || el.textContent.trim().length === 0) return false;
                      var afterHeading = Boolean(heading.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
                      var beforeWidget = !firstWidget || Boolean(el.compareDocumentPosition(firstWidget) & Node.DOCUMENT_POSITION_FOLLOWING);
