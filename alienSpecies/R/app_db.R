@@ -63,8 +63,8 @@ dbServer <- function(id) {
         badge_label <- if (db_id %in% names(badge_map)) badge_map[[db_id]] else NULL
         
         # Localized CTA label
-        cta_text <- translate(id = "goToDashboard")$title
-        if (is.null(cta_text) || is.na(cta_text) || !nzchar(cta_text) || cta_text == "goToDashboard") {
+        cta_text <- translate(id = "go_to_dashboard")$title
+        if (is.null(cta_text) || is.na(cta_text) || !nzchar(cta_text) || cta_text == "go_to_dashboard") {
           cta_text <- "Go to dashboard"
         }
         
