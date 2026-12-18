@@ -172,74 +172,89 @@ plotModuleServer <- function(id, plotFunction, data,
       
       
       argList <- reactive({
+        hasNoPathway <- !is.null(triasFunction) &&
+          grepl("pathway", triasFunction, ignore.case = TRUE) &&
+          all(is.na(subData()$pathway_level1) | !nzchar(as.character(subData()$pathway_level1)))
+        
+        if (nrow(subData()) == 0 || hasNoPathway) {
+          output$plotMessage <- renderUI(tags$div(class = "no-data-message", translate("noData")$title))
           
-          if (nrow(subData()) == 0) {
-            output$plotMessage <- renderUI(tagList(tags$br(), tags$h4(translate("noData")$title)))
-
-            argList <- NULL
-          } else {
-            output$plotMessage <- renderUI(NULL)
-
-            argList <- c(
-              list(
-                # General
-                df = subData()),
-              if (!is.null(outputType))
-                list(outputType = outputType),
-              # Trias
-              if (!is.null(triasFunction))
-                list(triasFunction = triasFunction),
-              if (!is.null(triasArgs))
-                list(triasArgs = triasArgs()),
-              # Reactives
-              if (!is.null(period))
-                list(period = period()),
-              if (!is.null(regions))
-                list(regions = regions()),
-              if (!is.null(combine))
-                list(combine = combine()),
-              if (!is.null(spatialLevel))
-                list(spatialLevel = spatialLevel()),
-              if (!is.null(naturaFilter))
-                list(naturaFilter = naturaFilter()),
-              # Input
-              if (!is.null(input$group))
-                list(groupVar = input$group),
-              if (!is.null(input$summarizeBy))
-                list(summarizeBy = input$summarizeBy),
-              if (!is.null(addYLabel))
-                list(addYLabel = addYLabel)
-            )
-          }
+          argList <- NULL
+        } else {
+          output$plotMessage <- renderUI(NULL)
           
-          argList
-          
-        })
+          argList <- c(
+            list(
+              # General
+              df = subData()),
+            if (!is.null(outputType))
+              list(outputType = outputType),
+            # Trias
+            if (!is.null(triasFunction))
+              list(triasFunction = triasFunction),
+            if (!is.null(triasArgs))
+              list(triasArgs = triasArgs()),
+            # Reactives
+            if (!is.null(period))
+              list(period = period()),
+            if (!is.null(regions))
+              list(regions = regions()),
+            if (!is.null(combine))
+              list(combine = combine()),
+            if (!is.null(spatialLevel))
+              list(spatialLevel = spatialLevel()),
+            if (!is.null(naturaFilter))
+              list(naturaFilter = naturaFilter()),
+            # Input
+            if (!is.null(input$group))
+              list(groupVar = input$group),
+            if (!is.null(input$summarizeBy))
+              list(summarizeBy = input$summarizeBy),
+            if (!is.null(addYLabel))
+              list(addYLabel = addYLabel)
+          )
+        }
+        
+        argList
+        
+      })
       
       resultFct <- reactive({
-          
-          req(argList())
-          
-          toReturn <- tryCatch({
-              do.call(plotFunction, args = argList())
-            },
-            error = function(err)
-              validate(need(FALSE, err$message))
-          )		
-          
-          validate(need(!is.null(toReturn), "Niet beschikbaar"))
-          
-          return(toReturn)          
-          
-        })
+        
+        req(argList())
+        
+        toReturn <- tryCatch({
+          do.call(plotFunction, args = argList())
+        },
+        error = function(err) {
+          output$plotMessage <- renderUI(tags$div(class = "no-data-message", translate("noData")$title))
+          validate(need(FALSE, err$message))
+        }
+        )
+        
+        hasPlot <- !is.null(toReturn) && (
+          identical(outputType, "table") || !is.null(toReturn$plot)
+        )
+        
+        if (!hasPlot) {
+          output$plotMessage <- renderUI(tags$div(class = "no-data-message", translate("noData")$title))
+        } else {
+          output$plotMessage <- renderUI(NULL)
+        }
+        
+        validate(need(hasPlot, translate("noData")$title))
+        
+        return(toReturn)
+        
+      })
       
       finalPlot <- reactive({
-          
-          req(resultFct())
-          
-          resultFct()$plot
         
-        })
+        req(resultFct())
+        
+        resultFct()$plot
+        
+      })
       
       
       output$plot <- renderPlotly({

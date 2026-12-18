@@ -662,6 +662,8 @@ mapCubeServer <- function(id, species, gewest, df, shapeData,
                    # Other filters
                    if (!is.null(filter()))
                      for (iFilter in names(filter())) {
+                       if (id == "reporting_t01")
+                         req(!is.null(input[[iFilter]]))
                        if (!is.null(input[[iFilter]]))
                          filterData <- filterData[filterData[[iFilter]] %in% input[[iFilter]], ]
                      }
@@ -696,8 +698,10 @@ mapCubeServer <- function(id, species, gewest, df, shapeData,
                    validate(need(subData(), noData()),
                             need(nrow(subData()) > 0, noData()))
                    
+                   dfForCube <- if (id == "reporting_t01") data.table::as.data.table(subData()) else subData()
+                   
                    createCubeData(
-                     df = subData(),
+                     df = dfForCube,
                      shapeData = shapeData,
                      groupVariable = groupVariable,
                      region = gewest()
@@ -1076,7 +1080,8 @@ mapCubeUI <- function(id, showLegend = TRUE, showGlobe = TRUE, showPeriod = FALS
                     
                     if (!grepl("observations", id))
                       tagList(
-                        plotModuleUI(id = ns("countOccurrence"), height = "200px"),
+                        if (showPeriod)
+                          plotModuleUI(id = ns("countOccurrence"), height = "200px"),
                         wellPanel(
                           fixedRow(uiOutput(ns("filters")),
                                    if (showLegend)
