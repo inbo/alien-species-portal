@@ -1,5 +1,6 @@
 --- 
-title: "`r paste0(translate(id = 'species_information')$title, ': ', taxonName())`" 
+title: "`r paste0(translate(id = 'species_information')$title, ': ', taxonName())`"
+shorttitle: "rapport-especes-exotiques"
 author: 
   - name:
       family: "`r paste0('v', packageVersion('alienSpecies'))`"

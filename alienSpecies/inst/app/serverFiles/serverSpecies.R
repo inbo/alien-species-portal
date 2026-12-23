@@ -1054,7 +1054,8 @@ observeEvent(species_readyForDownload(), {
         output_file = tmpReport,
         intermediates_dir = tempdir(),
         output_options = list(
-          bigLogo = getPathLogo(type = c("inbo", "trias", "b3"))
+          bigLogo = vapply(c("inbo", "trias", "b3"), getPathLogo, character(1), USE.NAMES = FALSE),
+          public_report = FALSE
         ),
         quiet = TRUE
       )})
