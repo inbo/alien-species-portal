@@ -1,5 +1,7 @@
---- 
-title: "`r paste0(translate(id = 'species_information')$title, ': ', taxonName())`" 
+---
+title: "`r paste0(translate(id = 'species_information')$title, ': ', taxonName())`"
+shorttitle: "rapport-especes-exotiques"
+subtitle: "`r toString(translate(input$species_gewest)$title)`"
 author: 
   - name:
       family: "`r paste0('v', packageVersion('alienSpecies'))`"
@@ -12,33 +14,41 @@ reviewer:
   - name:
       given: "TEST"
       family: "TEST"
-      
 year: "`r format(Sys.Date(), '%Y')`"
 cover-description: "NULL"
 github-repo: inbo/alien-species-portal
 doi: 00.00000/inbo.00000000
 #depotnr: 0
 #reportnr: 0
-publisher: Institut de Recherche sur la Nature et les Forêts (INBO)
-funder: Institut de Recherche sur la Nature et les Forêts (INBO) 
-rightsholder: Institut de Recherche sur la Nature et les Forêts (INBO)
+publisher:
+  - name:
+      given: Institut de Recherche sur la Nature et les Forêts (INBO)
+    ror: 00j54wy13
+    email: info@inbo.be
+funder:
+  - name:
+      given: Institut de Recherche sur la Nature et les Forêts (INBO)
+    ror: 00j54wy13
+    email: info@inbo.be
+rightsholder:
+  - name:
+      given: Institut de Recherche sur la Nature et les Forêts (INBO)
+    ror: 00j54wy13
+    email: info@inbo.be
 community: inbo
 keywords: Alien Species Portal
 publication_type: publication-report
-
+license: CC-BY 4.0
 lot: FALSE
 lof: FALSE
-lang: fr
+lang: fr-BE
 style: Flanders
-
 site: bookdown::bookdown_site
 link-citations: FALSE
-
 output:
   INBOmd::pdf_report: default
 editor_options: 
   chunk_output_type: console
-  
 header-includes:
   - \usepackage{pdflscape}
   - \newcommand{\belandscape}{\begin{landscape}\pagestyle{empty}}

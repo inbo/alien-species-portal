@@ -1016,8 +1016,9 @@ observeEvent(species_readyForDownload(), {
     message = paste(translate(id = "createReport")$title, '...\n'), 
     value = 0, {
       
+      tmpDir <- normalizePath(tempdir(), winslash = "/")
       oldDir <- getwd()
-      setwd(tempdir())
+      setwd(tmpDir)
       on.exit(setwd(oldDir))
       
       header_file <- switch(results$language,
@@ -1048,18 +1049,20 @@ observeEvent(species_readyForDownload(), {
         }
       }
       
-      tmpReport <- tempfile(fileext = ".pdf")
-      suppressWarnings({rmarkdown::render(
-        input = file.path(tempdir(), basename(fromFiles[1])),
-        output_file = tmpReport,
-        intermediates_dir = tempdir(),
-        output_options = list(
-          bigLogo = getPathLogo(type = c("inbo", "trias", "b3"))
-        ),
-        quiet = TRUE
-      )})
+      tmpReport <- basename(tempfile(fileext = ".pdf"))
+      suppressWarnings({
+        rmarkdown::render(
+          input = basename(fromFiles[1]),
+          output_file = tmpReport,
+          intermediates_dir = tmpDir,
+          output_options = list(
+            bigLogo = vapply(c("inbo", "trias", "b3"), getPathLogo, character(1), USE.NAMES = FALSE)
+          ),
+          quiet = TRUE
+        )
+      })
       
-      finalReport <- tempfile(fileext = ".pdf")
+      finalReport <- tempfile(tmpdir = tmpDir, fileext = ".pdf")
       qpdf::pdf_subset(tmpReport, pages = 2:qpdf::pdf_length(tmpReport), output = finalReport)
       
       species_reportFile(finalReport)
