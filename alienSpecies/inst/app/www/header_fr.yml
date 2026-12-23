@@ -24,17 +24,17 @@ publisher:
   - name:
       given: Institut de Recherche sur la Nature et les Forêts (INBO)
     ror: 00j54wy13
-    email: faunabeheer@inbo.be
+    email: info@inbo.be
 funder:
   - name:
       given: Institut de Recherche sur la Nature et les Forêts (INBO)
     ror: 00j54wy13
-    email: faunabeheer@inbo.be
+    email: info@inbo.be
 rightsholder:
   - name:
       given: Institut de Recherche sur la Nature et les Forêts (INBO)
     ror: 00j54wy13
-    email: faunabeheer@inbo.be
+    email: info@inbo.be
 community: inbo
 keywords: Alien Species Portal
 publication_type: publication-report
